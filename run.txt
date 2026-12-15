@@ -1,0 +1,6 @@
+# to create a data base
+bash 05_SQL/run_setup.sh
+
+
+# checking into data base
+bash 05_SQL/run_source.sh
