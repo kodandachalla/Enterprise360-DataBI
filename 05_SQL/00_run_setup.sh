@@ -69,7 +69,7 @@ fi
 # In setup mode the SQL file creates it; repair mode needs it in place.
 if [[ "$mode" == repair ]]; then
     printf "%s\n" "SELECT format('CREATE DATABASE %I', 'enterprise_360') WHERE NOT EXISTS (SELECT 1 FROM pg_database WHERE datname='enterprise_360')" '\gexec' | "${PSQL[@]}" -d postgres
-    "${PSQL[@]}" -d enterprise_360 -c 'CREATE SCHEMA IF NOT EXISTS staging; CREATE SCHEMA IF NOT EXISTS dw; CREATE SCHEMA IF NOT EXISTS analytics;'
+    "${PSQL[@]}" -d enterprise_360 -c 'CREATE SCHEMA IF NOT EXISTS dw;'
 fi
 echo "Running $mode mode..."
 "${PSQL[@]}" -d postgres -v "$mode=1" -f "$SQL"

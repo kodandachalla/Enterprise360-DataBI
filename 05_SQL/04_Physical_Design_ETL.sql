@@ -21,7 +21,7 @@ TRUNCATE fact_sales, bridge_product_stock_group, dim_date, dim_product,
 \copy dim_salesperson(person_id,salesperson_name) FROM 'salesperson.csv' CSV
 \copy dim_package_type(package_type_id,package_type_name) FROM 'package.csv' CSV
 \copy dim_stock_group(stock_group_id,stock_group_name) FROM 'group.csv' CSV
--- Temporary staging tables contain source identifiers, not surrogate keys.
+-- Temporary tables retain source identifiers until the warehouse key lookup.
 CREATE TEMP TABLE etl_fact (invoice_line_id integer PRIMARY KEY, invoice_id integer NOT NULL,
  invoice_date date NOT NULL, stock_item_id integer NOT NULL, customer_id integer NOT NULL,
  billing_customer_id integer NOT NULL, person_id integer NOT NULL, package_type_id integer NOT NULL,

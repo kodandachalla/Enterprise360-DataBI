@@ -1,3 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
 export PATH="/c/Program Files/PostgreSQL/18/bin:$PATH"
 
 export PGPASSFILE="$(cygpath -w "$PWD/pgpass.conf")"

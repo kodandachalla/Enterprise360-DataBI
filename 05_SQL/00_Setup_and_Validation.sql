@@ -47,10 +47,8 @@ SELECT (:setup)::boolean AND (:repair)::boolean AS invalid_modes \gset
     \gexec
 
     \connect enterprise_360
-    -- Separate raw preparation, dimensional modeling and reporting layers.
-    CREATE SCHEMA IF NOT EXISTS staging;
+    -- The ETL and reporting queries use the same warehouse schema.
     CREATE SCHEMA IF NOT EXISTS dw;
-    CREATE SCHEMA IF NOT EXISTS analytics;
 
     \connect wideworldimporters
     -- Refuse setup if business schemas already exist, to prevent duplicate imports.
@@ -378,10 +376,10 @@ END $check_rows$;
 \connect enterprise_360
 SELECT current_database() AS database_name, version() AS postgres_version;
 SELECT schema_name FROM information_schema.schemata
-WHERE schema_name IN ('staging','dw','analytics') ORDER BY schema_name;
+WHERE schema_name = 'dw';
 DO $$ BEGIN
-    IF (SELECT count(*) FROM information_schema.schemata WHERE schema_name IN ('staging','dw','analytics')) <> 3 THEN
-        RAISE EXCEPTION 'Missing warehouse schema';
+    IF NOT EXISTS (SELECT 1 FROM information_schema.schemata WHERE schema_name = 'dw') THEN
+        RAISE EXCEPTION 'Missing warehouse schema: dw';
     END IF;
 END $$;
 

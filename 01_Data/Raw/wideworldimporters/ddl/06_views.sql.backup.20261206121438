@@ -1,7 +1,0 @@
--- Identify the available historical sales period.
-
-SELECT
-    MIN(invoicedate) AS earliest_invoice,
-    MAX(invoicedate) AS latest_invoice,
-    COUNT(*) AS total_invoices
-FROM sales.invoices;
