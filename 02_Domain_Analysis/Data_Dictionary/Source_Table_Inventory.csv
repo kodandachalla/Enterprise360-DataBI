@@ -1,4 +1,4 @@
-schema_name,table_name,estimated_records,project_usage
+schema_name,table_name,records,project_usage
 application,cities,37940,SELECTED
 application,cities_archive,28,ARCHIVE
 application,countries,190,SELECTED

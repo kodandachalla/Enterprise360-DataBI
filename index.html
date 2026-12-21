@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Kodanda Challa’s Wide World Importers sales warehouse, with PostgreSQL queries, dimensional models, Power BI dashboards and a reproducible ETL walkthrough.">
+  <title>Enterprise 360 · Sales and profitability data warehouse</title>
+  <link rel="icon" href="site/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site/style.css">
+  <script defer src="site/app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="icons" aria-hidden="true">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2h1m8 0v6h5M9 12h6m-6 4h6"/></symbol>
+  <symbol id="i-slide" viewBox="0 0 24 24"><path d="M2 4h20M4 4v13h16V4M12 17v3m-4 2 4-2 4 2M8 13v-2m4 2V8m4 5V9"/></symbol>
+  <symbol id="i-run" viewBox="0 0 24 24"><path d="m5 5 7 7-7 7m9 0h6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 5H4v15h15v-5M13 4h7v7m0-7L10 14"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-top" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h18m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 22v-3c-4 .8-4-1.6-5-2.6M15 22v-3a4 4 0 0 0-1.1-3.1c3.6-.4 6.6-1.7 6.6-7a5.4 5.4 0 0 0-1.4-3.8 5 5 0 0 0-.1-3.6s-1.1-.3-3.9 1.5a13 13 0 0 0-6.2 0C6.1 1.2 5 1.5 5 1.5a5 5 0 0 0-.1 3.6 5.4 5.4 0 0 0-1.4 3.8c0 5.3 3 6.6 6.6 7A4 4 0 0 0 9 19"/></symbol>
+  <symbol id="i-pages" viewBox="0 0 24 24"><path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"/></symbol>
+</svg>
+<a class="skip" href="#overview">Skip to project</a>
+<header><div class="wrap bar">
+  <a class="brand" href="#overview"><img src="site/logo.svg" alt="" width="34" height="34">Enterprise <strong>360</strong></a>
+  <nav id="nav" aria-label="Project">
+    <a href="#overview" aria-current="location">Overview</a>
+    <a href="#documents">Documents</a>
+    <a href="#models">Data models</a>
+    <a href="#dashboard">Power BI</a>
+    <a href="#run">Run locally</a>
+  </nav>
+  <a class="btn repo" href="https://github.com/kodandachalla/Enterprise360-DataBI" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#i-github"/></svg> GitHub <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a>
+  <button class="icon menu" aria-controls="nav" aria-label="Navigation menu" aria-expanded="false"><svg class="glyph" aria-hidden="true"><use href="#i-menu"/></svg></button>
+</div></header>
+<main id="overview">
+  <div class="hero"><div class="wrap intro">
+    <div class="lead">
+      <div class="eyebrow">Wide World Importers</div>
+      <h1>Sales &amp; profitability<br><span>data warehouse</span></h1>
+      <p>Explore 70,510 invoices in PostgreSQL and Power BI. Compare product sales, stock group profits and revenue over time.</p>
+      <div class="actions">
+        <a class="btn main" href="#documents" data-open="report"><svg class="glyph" aria-hidden="true"><use href="#i-book"/></svg> View report</a>
+        <a class="btn" href="#documents" data-open="slides"><svg class="glyph" aria-hidden="true"><use href="#i-slide"/></svg> View presentation</a>
+      </div>
+    </div>
+    <img class="art" src="site/warehouse.svg" width="550" height="425" alt="Illustration of source data feeding a warehouse and sales charts">
+  </div></div>
+  <div class="metrics"><dl class="wrap">
+    <div><dt>Net revenue</dt><dd>$172.26M</dd></div>
+    <div><dt>Gross profit</dt><dd>$85.73M</dd></div>
+    <div><dt>Gross margin</dt><dd>49.77%</dd></div>
+    <div><dt>Invoice lines</dt><dd>228,265</dd></div>
+    <div><dt>Sales period</dt><dd>Jan 2013 – May 2016</dd></div>
+  </dl></div>
+  <section class="wrap" id="documents">
+    <div class="section-title">
+      <h2>Project documents</h2>
+      <div class="choice" role="group" aria-label="Choose a document">
+        <button data-doc="report" aria-pressed="true"><svg class="glyph" aria-hidden="true"><use href="#i-doc"/></svg> Report</button>
+        <button data-doc="slides" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#i-slide"/></svg> Presentation</button>
+      </div>
+    </div>
+    <div id="reader" class="viewer" role="region" aria-label="PDF viewer" tabindex="0">
+      <div class="tools">
+        <button class="icon" id="toc" title="Contents" aria-label="Contents" aria-controls="outline" aria-expanded="true"><svg class="glyph" aria-hidden="true"><use href="#i-pages"/></svg></button>
+        <span class="filename" id="filename">Project report</span>
+        <div class="pager">
+          <button class="icon" id="prev" title="Previous page" aria-label="Previous page"><svg class="glyph" aria-hidden="true"><use href="#i-back"/></svg></button>
+          <input id="page" type="number" min="1" max="19" value="1" aria-label="Page number">
+          <span id="total">/ 19</span>
+          <button class="icon" id="next" title="Next page" aria-label="Next page"><svg class="glyph" aria-hidden="true"><use href="#i-next"/></svg></button>
+        </div>
+        <div class="zoom">
+          <button class="icon" id="smaller" aria-label="Zoom out" title="Zoom out"><svg class="glyph" aria-hidden="true"><use href="#i-minus"/></svg></button>
+          <button id="scale" title="Reset zoom" aria-label="Reset zoom">100%</button>
+          <button class="icon" id="bigger" aria-label="Zoom in" title="Zoom in"><svg class="glyph" aria-hidden="true"><use href="#i-plus"/></svg></button>
+        </div>
+        <a class="icon" id="original" title="Open PDF in new tab" aria-label="Open PDF in new tab" href="07_Report/07_Report_Enterprise_360.pdf" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <a class="icon" id="download" title="Download PDF" aria-label="Download PDF" href="07_Report/07_Report_Enterprise_360.pdf" download><svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a>
+        <button class="icon" id="fill" title="Expand viewer" aria-label="Expand viewer" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#i-expand"/></svg></button>
+      </div>
+      <div class="view">
+        <aside id="outline" aria-label="Document contents"></aside>
+        <div id="paper" tabindex="0" aria-label="Document page">
+          <span class="status" role="status">Loading PDF…</span>
+        </div>
+      </div>
+      <div id="announcement" class="sr" aria-live="polite"></div>
+    </div>
+    <div class="files">
+      <a href="07_Report/07_Report_Enterprise_360.pdf" target="_blank" rel="noopener">Report PDF <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a>
+      <a href="08_Presentation/08_Enterprise_360_Presentation.pdf" target="_blank" rel="noopener">Presentation PDF <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a>
+      <a href="07_Report/07_Report_Enterprise_360.docx" download>Word report <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a>
+      <a href="08_Presentation/08_Enterprise_360_Presentation.pptx" download>PowerPoint with speaker notes <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a>
+    </div>
+    <noscript>Use the document links above to open the PDFs. Enable JavaScript for the interactive viewer.</noscript>
+  </section>
+  <div class="tint"><section class="wrap" id="models">
+    <h2>Data models</h2>
+    <p>Each sales fact represents one invoice line. The bridge splits revenue and profit across stock groups so that the same sale counts only once.</p>
+    <div class="gallery">
+      <figure>
+        <a class="preview" href="03_Conceptual_Design/02_Sales_DFM.drawio.png">
+          <img loading="lazy" src="03_Conceptual_Design/02_Sales_DFM.drawio.png" width="3900" height="2485" alt="Dimensional fact model with sales measures, calendar rollups, product groups and customer roles"><svg class="glyph" aria-hidden="true"><use href="#i-expand"/></svg>
+        </a>
+        <figcaption><h3>Dimensional fact model (DFM)</h3><a href="03_Conceptual_Design/02_Sales_DFM.drawio" download>Draw.io <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a></figcaption>
+      </figure>
+      <figure>
+        <a class="preview" href="04_Logical_Design/03_Sales_Logical_Schema.drawio.png">
+          <img loading="lazy" src="04_Logical_Design/03_Sales_Logical_Schema.drawio.png" width="4100" height="2750" alt="Logical star schema showing the sales fact, six dimensions, bridge, keys and row counts"><svg class="glyph" aria-hidden="true"><use href="#i-expand"/></svg>
+        </a>
+        <figcaption><h3>Logical star schema</h3><a href="04_Logical_Design/03_Sales_Logical_Schema.drawio" download>Draw.io <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a></figcaption>
+      </figure>
+    </div>
+  </section></div>
+  <section class="wrap" id="dashboard">
+    <div class="section-title"><h2>Power BI dashboard</h2>
+      <a class="btn" href="06_Dashboard/06_Dashboard.pbix" download><svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg> Download Power BI file</a>
+    </div>
+    <p>Open either screenshot at full resolution. Use the Power BI file to filter by sales year, customer category or salesperson.</p>
+    <div class="gallery">
+      <figure>
+        <a class="preview" href="06_Dashboard/Screenshots/Report/Page_1.png">
+          <img loading="lazy" src="06_Dashboard/Screenshots/Report/Page_1.png" width="1542" height="910" alt="Power BI overview comparing yearly revenue, customer categories, top products and salespeople"><svg class="glyph" aria-hidden="true"><use href="#i-expand"/></svg>
+        </a>
+        <figcaption><h3>Sales and profitability</h3><a href="06_Dashboard/Screenshots/Desktop/Page_1.png" target="_blank" rel="noopener">Desktop <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a></figcaption>
+        <p>Novelty shops generated 71.53% of revenue. January to May revenue fell 0.20% in 2016 compared with the same period in 2015.</p>
+      </figure>
+      <figure>
+        <a class="preview" href="06_Dashboard/Screenshots/Report/Page_2.png">
+          <img loading="lazy" src="06_Dashboard/Screenshots/Report/Page_2.png" width="1542" height="911" alt="Power BI stock group allocation and cumulative revenue by month for 2013 to May 2016"><svg class="glyph" aria-hidden="true"><use href="#i-expand"/></svg>
+        </a>
+        <figcaption><h3>Stock groups and year-to-date sales</h3><a href="06_Dashboard/Screenshots/Desktop/Page_2.png" target="_blank" rel="noopener">Desktop <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a></figcaption>
+        <p>Packaging Materials accounted for $100.66M in allocated revenue. The 2016 line ends in May, the last month in the dataset.</p>
+      </figure>
+    </div>
+  </section>
+  <div class="tint"><section class="wrap" id="run">
+    <div class="section-title"><h2>Run locally</h2><a href="run.txt" target="_blank" rel="noopener">Plain text instructions <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+    <p>Use PostgreSQL 18 and Git Bash on Windows. The commands create or validate <code>wideworldimporters</code> and load the <code>dw</code> schema in <code>enterprise_360</code>. Run them in order from the project root after cloning.</p>
+    <ol class="steps">
+      <li><h3>Clone the repository</h3>
+        <pre><code>git clone https://github.com/kodandachalla/Enterprise360-DataBI.git
+cd Enterprise360-DataBI</code></pre>
+      </li>
+      <li><h3>Prepare the source files and PostgreSQL connection</h3>
+        <p>For a fresh import, get the 48 CSV files from the <a href="https://github.com/NVIDIA/auto-ontology-eval/tree/main/datasets/wideworldimporters" target="_blank" rel="noopener">Wide World Importers dataset <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a>. Place them in <code>01_Data/Raw/wideworldimporters/data/</code> beside the existing <code>ddl/</code> directory. The repository excludes raw data.</p>
+        <p>Start PostgreSQL on <code>localhost:5432</code>. Create a private <code>.local/pgpass.conf</code> with a line in the format <code>localhost:5432:*:postgres:YOUR_PASSWORD</code>, replacing the placeholder locally. Alternatively, set <code>PGPASSFILE</code> to an existing password file. Never commit credentials.</p>
+      </li>
+      <li><h3>Set up and profile the source database</h3>
+        <p>Validate the 48 source tables, run the profiling queries and export six CSV files to <code>02_Domain_Analysis/Data_Dictionary/</code>.</p>
+        <pre><code>bash 01_Data/Setup/00_run_setup.sh
+bash 02_Domain_Analysis/01_run_source.sh
+bash 02_Domain_Analysis/02_run_data_dictionary.sh</code></pre>
+      </li>
+      <li><h3>Load the data warehouse</h3>
+        <p><strong>Full refresh.</strong> This step replaces the data in all eight warehouse tables. Back up any changes you want to keep. The script checks financial totals and allocation weights before committing.</p>
+        <pre><code>bash 05_SQL/ETL/04_run_etl.sh</code></pre>
+      </li>
+      <li><h3>Check the sample and run the seven analytical queries</h3>
+        <pre><code>bash 04_Logical_Design/Sample/03_run_logical_design.sh
+bash 05_SQL/Queries/05_run_queries.sh</code></pre>
+        <p>Compare the output with the <a href="05_SQL/Results/Task_5_Query_Results.txt" target="_blank" rel="noopener">saved results <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a>. The sample totals are $2,964.00 in revenue and $1,503.50 in gross profit. The full warehouse contains 228,265 invoice lines.</p>
+      </li>
+      <li><h3>Refresh Power BI</h3>
+        <p>Open <a href="06_Dashboard/06_Dashboard.pbix" download>06_Dashboard.pbix</a> in Power BI Desktop. Connect to <code>enterprise_360</code> on your PostgreSQL server and select <strong>Refresh</strong>. Clear the filters and verify the $172.26M revenue total.</p>
+      </li>
+    </ol>
+    <div class="files"><a href="05_SQL/ETL/04_Extract_Source.sql" download>Extract SQL <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a><a href="05_SQL/ETL/04_Physical_Design_ETL.sql" download>Warehouse ETL <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a><a href="05_SQL/Queries/05_Analytical_Queries.sql" download>Analytical queries <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a><a href="02_Domain_Analysis/Data_Dictionary/WWI_ETL_Columns.csv" download>ETL columns <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a></div>
+  </section></div>
+</main>
+<footer class="wrap">
+  <div><strong>Kodanda Challa</strong><br>Free University of Bozen-Bolzano</div>
+  <a href="https://github.com/kodandachalla/Enterprise360-DataBI"><svg class="glyph" aria-hidden="true"><use href="#i-github"/></svg> Project repository</a>
+  <a href="#overview">Back to top <svg class="glyph" aria-hidden="true"><use href="#i-top"/></svg></a>
+</footer>
+<dialog id="lightbox" aria-labelledby="picture-title">
+  <div class="tools">
+    <strong id="picture-title"></strong>
+    <button class="icon" id="less" aria-label="Zoom out"><svg class="glyph" aria-hidden="true"><use href="#i-minus"/></svg></button>
+    <button id="fit" title="Reset zoom">Fit</button>
+    <button class="icon" id="more" aria-label="Zoom in"><svg class="glyph" aria-hidden="true"><use href="#i-plus"/></svg></button>
+    <a class="icon" id="fullsize" target="_blank" rel="noopener" aria-label="Open original image" title="Open original image"><svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a>
+    <button class="icon" id="close" aria-label="Close image" autofocus><svg class="glyph" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div id="image-scroll" tabindex="0"><img id="picture" alt=""></div>
+</dialog>
+</body>
+</html>

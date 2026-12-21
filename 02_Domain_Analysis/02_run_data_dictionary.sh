@@ -1,45 +1,12 @@
 #!/usr/bin/env bash
+source "$(dirname "$0")/../05_SQL/common.sh"
 
-# ========================================================
-# PROJECT: Enterprise 360
-# TASK: Domain Analysis
-# STEP: 7.5 - Generate Source Data Dictionary
-# ========================================================
+# Use the same table and column selection as the source profiling script.
+SQL_FILE=02_Domain_Analysis/01_Source_Data_Analysis.sql
+OUT=02_Domain_Analysis/Data_Dictionary
+mkdir -p "$OUT"
+PSQL+=(-d wideworldimporters --csv -P footer=off)
 
-set -euo pipefail
-
-# Locate the main project folder.
-cd "$(dirname "$0")/.."
-
-# Configure PostgreSQL.
-export PATH="/c/Program Files/PostgreSQL/18/bin:$PATH"
-
-# Configure automatic authentication.
-unset PGPASSWORD
-export PGPASSFILE="$(cygpath -w "$PWD/pgpass.conf")"
-
-# Create the output folder if it does not exist.
-mkdir -p 02_Domain_Analysis
-
-# Existing source analysis SQL file.
-SQL_FILE="05_SQL/01_Source_Data_Analysis.sql"
-
-# Common PostgreSQL connection options.
-PSQL=(
-    psql
-    -X
-    -h localhost
-    -p 5432
-    -U postgres
-    -d wideworldimporters
-    -w
-    -v ON_ERROR_STOP=1
-    --csv
-    -P footer=off
-)
-
-
-# Use the same selection and column definitions as the analysis.
 query() {
     awk -v n="$1" '
         /^-- Query [0-9]+:/ { active = ($3 == n ":") }
@@ -55,7 +22,7 @@ dictionary=$(query 3)
 }
 
 export_csv() {
-    local output="02_Domain_Analysis/$1.csv"
+    local output="$OUT/$1.csv"
     "${PSQL[@]}" -c "$2" > "$output.tmp"
     test "$(wc -l < "$output.tmp")" -gt 1
     mv "$output.tmp" "$output"
@@ -129,24 +96,20 @@ ORDER BY
     source_table,
     constraint_name;"
 
-export_csv Source_Table_Inventory "$prefix
-SELECT
-    schemaname AS schema_name,
-    relname AS table_name,
-    n_live_tup AS estimated_records,
-    CASE
-        WHEN (schemaname, relname) IN (SELECT * FROM selected) THEN 'SELECTED'
-        WHEN RIGHT(relname, 8) = '_archive'
-        THEN 'ARCHIVE'
-        ELSE 'NOT SELECTED'
-    END AS project_usage
-FROM pg_stat_user_tables
-WHERE schemaname IN (
-    'application',
-    'sales',
-    'purchasing',
-    'warehouse'
-)
-ORDER BY
-    schema_name,
-    table_name;"
+# Count actual rows. Statistics can report zero after a server restart.
+# PostgreSQL quotes the schema and table identifiers for each SELECT.
+counts=$("${PSQL[@]}" -Atc "
+SELECT string_agg(format(
+    'SELECT %L AS schema_name, %L AS table_name, count(*) AS records FROM %I.%I',
+    table_schema, table_name, table_schema, table_name), ' UNION ALL ')
+FROM information_schema.tables
+WHERE table_type = 'BASE TABLE'
+  AND table_schema IN ('application','sales','purchasing','warehouse');")
+
+export_csv Source_Table_Inventory "$prefix, inventory AS ($counts)
+SELECT schema_name, table_name, records,
+       CASE WHEN (schema_name, table_name) IN (SELECT * FROM selected) THEN 'SELECTED'
+            WHEN right(table_name, 8) = '_archive' THEN 'ARCHIVE'
+            ELSE 'NOT SELECTED' END AS project_usage
+FROM inventory
+ORDER BY schema_name, table_name;"

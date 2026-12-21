@@ -1,6 +1,25 @@
-# to create a data base
-bash 05_SQL/run_setup.sh
+Enterprise 360 | PostgreSQL 18 and Git Bash on Windows
 
+Run these commands from the project root in the order shown.
+Use the local PostgreSQL password file .local/pgpass.conf or set PGPASSFILE.
+Keep the password file private. The default port is 5432.
 
-# checking into data base
-bash 05_SQL/run_source.sh
+# 1. Prepare or validate the source. A fresh import requires all 48 CSV files
+#    in 01_Data/Raw/wideworldimporters/data and the six SQL files in ddl.
+bash 01_Data/Setup/00_run_setup.sh
+
+# 2. Profile the source and write six CSVs to 02_Domain_Analysis/Data_Dictionary.
+bash 02_Domain_Analysis/01_run_source.sh
+bash 02_Domain_Analysis/02_run_data_dictionary.sh
+
+# 3. Refresh all eight dw tables in enterprise_360. This replaces warehouse data.
+bash 05_SQL/ETL/04_run_etl.sh
+
+# 4. Inspect the sample invoices and run the seven analytical queries.
+bash 04_Logical_Design/Sample/03_run_logical_design.sh
+bash 05_SQL/Queries/05_run_queries.sh
+
+Results are in 05_SQL/Results/Task_5_Query_Results.txt.
+Open 06_Dashboard/06_Dashboard.pbix in Power BI Desktop and refresh after ETL.
+The diagrams are in 03_Conceptual_Design and 04_Logical_Design.
+The Word and PDF reports are in 07_Report.

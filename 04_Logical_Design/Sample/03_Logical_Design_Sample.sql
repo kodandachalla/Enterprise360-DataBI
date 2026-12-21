@@ -8,6 +8,7 @@ SELECT * FROM dim_date
 WHERE date_key IN (SELECT date_key FROM fact_sales WHERE invoice_id IN (39151, 61364, 66907))
 ORDER BY date_key;
 
+-- Include both roles so each fact key can be traced to its customer.
 SELECT * FROM dim_customer
 WHERE customer_key IN (
     SELECT customer_key FROM fact_sales WHERE invoice_id IN (39151, 61364, 66907)
@@ -43,7 +44,7 @@ SELECT * FROM fact_sales
 WHERE invoice_id IN (39151, 61364, 66907)
 ORDER BY invoice_line_id;
 
--- BQ1 | Revenue and gross profit by year and month
+-- BQ1 | Group only the three sample invoices by calendar month.
 SELECT d.sales_year, d.month_number,
        SUM(f.net_revenue) AS revenue, SUM(f.gross_profit) AS profit
 FROM fact_sales f JOIN dim_date d USING (date_key)
@@ -51,7 +52,7 @@ WHERE f.invoice_id IN (39151, 61364, 66907)
 GROUP BY d.sales_year, d.month_number
 ORDER BY d.sales_year, d.month_number;
 
--- BQ2 | Allocated revenue and gross profit by stock group
+-- BQ2 | Split the sample by membership weight before rounding totals.
 SELECT g.stock_group_name,
        ROUND(SUM(f.net_revenue * b.allocation_weight), 2) AS allocated_revenue,
        ROUND(SUM(f.gross_profit * b.allocation_weight), 2) AS allocated_profit

@@ -84,31 +84,31 @@ ORDER BY n.nspname, c.relname, a.attnum;
 -- Query 4: Exact row counts for the selected tables.
 SELECT 'application.cities' AS source_table, count(*) AS records FROM application.cities
 UNION ALL
-SELECT 'application.countries' AS source_table, count(*) AS records FROM application.countries
+SELECT 'application.countries', count(*) FROM application.countries
 UNION ALL
-SELECT 'application.people' AS source_table, count(*) AS records FROM application.people
+SELECT 'application.people', count(*) FROM application.people
 UNION ALL
-SELECT 'application.stateprovinces' AS source_table, count(*) AS records FROM application.stateprovinces
+SELECT 'application.stateprovinces', count(*) FROM application.stateprovinces
 UNION ALL
-SELECT 'sales.buyinggroups' AS source_table, count(*) AS records FROM sales.buyinggroups
+SELECT 'sales.buyinggroups', count(*) FROM sales.buyinggroups
 UNION ALL
-SELECT 'sales.customercategories' AS source_table, count(*) AS records FROM sales.customercategories
+SELECT 'sales.customercategories', count(*) FROM sales.customercategories
 UNION ALL
-SELECT 'sales.customers' AS source_table, count(*) AS records FROM sales.customers
+SELECT 'sales.customers', count(*) FROM sales.customers
 UNION ALL
-SELECT 'sales.invoicelines' AS source_table, count(*) AS records FROM sales.invoicelines
+SELECT 'sales.invoicelines', count(*) FROM sales.invoicelines
 UNION ALL
-SELECT 'sales.invoices' AS source_table, count(*) AS records FROM sales.invoices
+SELECT 'sales.invoices', count(*) FROM sales.invoices
 UNION ALL
-SELECT 'warehouse.colors' AS source_table, count(*) AS records FROM warehouse.colors
+SELECT 'warehouse.colors', count(*) FROM warehouse.colors
 UNION ALL
-SELECT 'warehouse.packagetypes' AS source_table, count(*) AS records FROM warehouse.packagetypes
+SELECT 'warehouse.packagetypes', count(*) FROM warehouse.packagetypes
 UNION ALL
-SELECT 'warehouse.stockgroups' AS source_table, count(*) AS records FROM warehouse.stockgroups
+SELECT 'warehouse.stockgroups', count(*) FROM warehouse.stockgroups
 UNION ALL
-SELECT 'warehouse.stockitems' AS source_table, count(*) AS records FROM warehouse.stockitems
+SELECT 'warehouse.stockitems', count(*) FROM warehouse.stockitems
 UNION ALL
-SELECT 'warehouse.stockitemstockgroups' AS source_table, count(*) AS records FROM warehouse.stockitemstockgroups
+SELECT 'warehouse.stockitemstockgroups', count(*) FROM warehouse.stockitemstockgroups
 ORDER BY source_table;
 
 -- Query 5: Which periods are complete? Compare 2016 only through May.
@@ -127,6 +127,7 @@ SELECT (SELECT count(*) FROM sales.invoices) AS invoice_headers,
 FROM sales.invoicelines;
 
 -- Query 7: Which customers and products appear in invoiced sales?
+-- Count the purchaser here. Query 11 compares both customer roles.
 SELECT count(DISTINCT c.customerid) AS purchasing_customers,
        count(DISTINCT c.customercategoryid) AS customer_categories,
        count(DISTINCT s.stockitemid) AS products_sold,
