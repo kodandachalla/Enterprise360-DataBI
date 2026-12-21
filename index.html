@@ -165,11 +165,12 @@ cd Enterprise360-DataBI</code></pre>
         <p>Start PostgreSQL on <code>localhost:5432</code>. Create a private <code>.local/pgpass.conf</code> with a line in the format <code>localhost:5432:*:postgres:YOUR_PASSWORD</code>, replacing the placeholder locally. Alternatively, set <code>PGPASSFILE</code> to an existing password file. Never commit credentials.</p>
       </li>
       <li><h3>Set up and profile the source database</h3>
-        <p>The first analysis script saves 12 CSVs in <code>02_Domain_Analysis/Results/</code>, one per query. The second saves seven summaries in <code>02_Domain_Analysis/Data_Dictionary/</code>, including a single dictionary covering all 557 columns across 48 tables.</p>
+        <p>The first analysis script saves nine profiling checks in one text report. The second saves seven CSVs in <code>02_Domain_Analysis/Data_Dictionary/</code> covering the 48 source tables, their 557 columns, keys and ETL selection.</p>
         <pre><code>bash 01_Data/Setup/00_run_setup.sh
 bash 02_Domain_Analysis/01_run_source.sh
 bash 02_Domain_Analysis/02_run_data_dictionary.sh</code></pre>
         <div class="files">
+          <a href="02_Domain_Analysis/Results/Task_1_Query_Results.txt" target="_blank" rel="noopener">Source profiling results <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a>
           <a href="02_Domain_Analysis/Data_Dictionary/01_48_Source_Tables_Inventory.csv" download>48 source tables <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a>
           <a href="02_Domain_Analysis/Data_Dictionary/02_48_Source_Tables_557_Columns.csv" download>557 source columns <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a>
           <a href="02_Domain_Analysis/Data_Dictionary/03_14_Selected_Tables.csv" download>14 selected tables <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a>
@@ -190,7 +191,7 @@ bash 05_SQL/Queries/05_run_queries.sh</code></pre>
         <p>Open <a href="06_Dashboard/06_Dashboard.pbix" download>06_Dashboard.pbix</a> in Power BI Desktop. Connect to <code>enterprise_360</code> on your PostgreSQL server and select <strong>Refresh</strong>. Clear the filters and verify the $172.26M revenue total.</p>
       </li>
     </ol>
-    <div class="files"><a href="05_SQL/ETL/04_Extract_Source.sql" download>Extract SQL <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a><a href="05_SQL/ETL/04_Physical_Design_ETL.sql" download>Warehouse ETL <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a><a href="05_SQL/Queries/05_Analytical_Queries.sql" download>Analytical queries <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a><a href="02_Domain_Analysis/Results/12_Sales_and_Profit_Totals.csv" download>Sales and profit totals <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a></div>
+    <div class="files"><a href="05_SQL/ETL/04_Extract_Source.sql" download>Extract SQL <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a><a href="05_SQL/ETL/04_Physical_Design_ETL.sql" download>Warehouse ETL <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a><a href="05_SQL/Queries/05_Analytical_Queries.sql" download>Analytical queries <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a><a href="02_Domain_Analysis/01_Source_Data_Analysis.sql" download>Source profiling SQL <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a></div>
   </section></div>
 </main>
 <footer class="wrap">

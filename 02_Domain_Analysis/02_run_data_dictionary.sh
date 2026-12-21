@@ -1,24 +1,12 @@
 #!/usr/bin/env bash
-source "$(dirname "$0")/../05_SQL/common.sh"
+source "$(dirname "$0")/../01_Data/Setup/common.sh" || exit 1
 dir=02_Domain_Analysis
 source "$dir/csv_exports.sh"
 
-# Reuse the two numbered queries from the source analysis as psql variables.
-source_query() {
-    awk -v n="$1" '
-        /^-- Query [0-9]+:/ { active = ($3 == n ":"); next }
-        active { sub(/;[[:space:]]*$/, ""); print }
-    ' "$dir/01_Source_Data_Analysis.sql"
-}
-
-inventory=$(source_query 2)
-fields=$(source_query 3)
 start_csv_export "$dir/Data_Dictionary"
 (
     cd "$work"
-    "${PSQL[@]}" -q -d wideworldimporters \
-        -v inventory="$inventory" -v fields="$fields" \
-        -f "$ROOT/$dir/02_Data_Dictionary.sql"
+    "${PSQL[@]}" -q -d wideworldimporters -f "$ROOT/$dir/02_Data_Dictionary.sql"
 
     # Do not publish misleading filenames if the ETL selection has changed.
     gawk --csv '

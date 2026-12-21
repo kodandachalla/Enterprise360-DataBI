@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-source "$(dirname "$0")/../../05_SQL/common.sh"
+source "$(dirname "$0")/common.sh" || exit 1
 
 # Select the safe path for a fresh import or an already populated source.
 exists=$("${PSQL[@]}" -d postgres -Atc "SELECT count(*) FROM pg_database WHERE datname='wideworldimporters'" | tr -d '\r')

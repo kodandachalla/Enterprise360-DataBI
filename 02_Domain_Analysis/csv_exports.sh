@@ -1,4 +1,4 @@
-# Both domain analysis scripts stage their exports before replacing saved CSVs.
+# Stage and validate the dictionary files before replacing saved CSVs.
 start_csv_export() {
     out="$1"
     mkdir -p "$out"

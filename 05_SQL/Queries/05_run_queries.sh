@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-source "$(dirname "$0")/../../05_SQL/common.sh"
+source "$(dirname "$0")/../../01_Data/Setup/common.sh" || exit 1
 
 # Publish only complete results. A failed query leaves the previous report intact.
 mkdir -p 05_SQL/Results

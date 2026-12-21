@@ -1,6 +1,6 @@
 # Shared by the Git Bash launchers. Resolve paths from this file, wherever Bash started.
 set -euo pipefail
-ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
 export PATH="/c/Program Files/PostgreSQL/18/bin:$PATH"
 export PGCLIENTENCODING=UTF8

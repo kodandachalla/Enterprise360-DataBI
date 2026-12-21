@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-source "$(dirname "$0")/../../05_SQL/common.sh"
+source "$(dirname "$0")/../../01_Data/Setup/common.sh" || exit 1
 
 # Keep the intermediate CSVs private to this run, even on a failed load.
 work=$(mktemp -d)

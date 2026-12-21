@@ -1,18 +1,16 @@
 #!/usr/bin/env bash
-source "$(dirname "$0")/../05_SQL/common.sh"
+source "$(dirname "$0")/../01_Data/Setup/common.sh" || exit 1
 dir=02_Domain_Analysis
-source "$dir/csv_exports.sh"
 
-start_csv_export "$dir/Results"
+# Save one complete report and keep the previous one if a query fails.
+mkdir -p "$dir/Results"
+out="$dir/Results/Task_1_Query_Results.txt"
+temp=$(mktemp "$out.XXXXXX")
+trap 'rm -f -- "$temp"' EXIT
 
-# Translate the CSV comments to psql output commands. The SQL also runs in pgAdmin.
-(
-    cd "$work"
-    awk '
-        /^-- CSV: / { sub(/\r$/, ""); print "\\o " $3; next }
-        { print }
-    ' "$ROOT/$dir/01_Source_Data_Analysis.sql" |
-        "${PSQL[@]}" -q -1 -d wideworldimporters --csv -P footer=off -f -
-)
-
-publish_csvs 12
+# Show the query headings in psql while keeping the SQL usable in pgAdmin.
+awk '/^-- Q[0-9]+ - / { print "\\echo " substr($0, 4) } { print }' \
+    "$dir/01_Source_Data_Analysis.sql" |
+    "${PSQL[@]}" -q -1 -d wideworldimporters -f - |
+    sed 's/[[:space:]]*$//' | tee "$temp"
+mv "$temp" "$out"
