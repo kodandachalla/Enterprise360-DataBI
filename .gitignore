@@ -1,4 +1,6 @@
 # Keep the original data extract and local authentication out of new commits.
-01_Data/Raw/wideworldimporters/data/
+01_Data/Raw/wideworldimporters/data/*
+
+
 .local/
 ~$*.docx
