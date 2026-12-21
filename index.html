@@ -156,7 +156,12 @@
 cd Enterprise360-DataBI</code></pre>
       </li>
       <li><h3>Prepare the source files and PostgreSQL connection</h3>
-        <p>For a fresh import, get the 48 CSV files from the <a href="https://github.com/NVIDIA/auto-ontology-eval/tree/main/datasets/wideworldimporters" target="_blank" rel="noopener">Wide World Importers dataset <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a>. Place them in <code>01_Data/Raw/wideworldimporters/data/</code> beside the existing <code>ddl/</code> directory. The repository excludes raw data.</p>
+        <p>For a fresh import, download NVIDIA’s full repository ZIP. It includes the Wide World Importers dataset. Skip the download if you already have all 48 CSV files.</p>
+        <div class="files">
+          <a class="btn main" href="https://github.com/NVIDIA/auto-ontology-eval/archive/refs/heads/main.zip"><svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg> Download ZIP</a>
+          <a href="https://github.com/NVIDIA/auto-ontology-eval/tree/main/datasets/wideworldimporters" target="_blank" rel="noopener">Browse dataset on GitHub <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+        <p>Extract the ZIP and open <code>auto-ontology-eval-main/datasets/wideworldimporters/data/</code>. Copy the 48 CSV files into <code>01_Data/Raw/wideworldimporters/data/</code> in this project. Create the <code>data/</code> folder beside <code>ddl/</code> if needed.</p>
         <p>Start PostgreSQL on <code>localhost:5432</code>. Create a private <code>.local/pgpass.conf</code> with a line in the format <code>localhost:5432:*:postgres:YOUR_PASSWORD</code>, replacing the placeholder locally. Alternatively, set <code>PGPASSFILE</code> to an existing password file. Never commit credentials.</p>
       </li>
       <li><h3>Set up and profile the source database</h3>
