@@ -153,13 +153,6 @@ CREATE INDEX IF NOT EXISTS ix_fact_salesperson ON fact_sales(salesperson_key);
 CREATE INDEX IF NOT EXISTS ix_fact_package ON fact_sales(package_type_key);
 CREATE INDEX IF NOT EXISTS ix_bridge_group ON bridge_product_stock_group(stock_group_key);
 ANALYZE fact_sales;
-SELECT 'dim_date' AS table_name,count(*) AS records FROM dim_date UNION ALL
-SELECT 'dim_product',count(*) FROM dim_product UNION ALL
-SELECT 'dim_customer',count(*) FROM dim_customer UNION ALL
-SELECT 'dim_salesperson',count(*) FROM dim_salesperson UNION ALL
-SELECT 'dim_package_type',count(*) FROM dim_package_type UNION ALL
-SELECT 'dim_stock_group',count(*) FROM dim_stock_group UNION ALL
-SELECT 'bridge_product_stock_group',count(*) FROM bridge_product_stock_group UNION ALL
-SELECT 'fact_sales',count(*) FROM fact_sales;
-\echo 'PASS: invoice counts, quantity, financial totals and stock group allocations match.'
+\ir 04_ETL_Results.sql
 COMMIT;
+\echo 'PASS: invoice counts, quantity, financial totals and stock group allocations match.'

@@ -1,0 +1,558 @@
+table_schema,table_name,ordinal_position,column_name,data_type,character_maximum_length,numeric_precision,numeric_scale,is_nullable,column_default,formatted_type,key_type,referenced_column,project_usage,used_in_etl
+application,cities,1,cityid,integer,,32,0,NO,,integer,PK,,SELECTED,t
+application,cities,2,cityname,character varying,50,,,NO,,character varying(50),,,SELECTED,t
+application,cities,3,stateprovinceid,integer,,32,0,NO,,integer,FK,application.stateprovinces.stateprovinceid,SELECTED,t
+application,cities,4,location,text,,,,YES,,text,,,SELECTED,f
+application,cities,5,latestrecordedpopulation,bigint,,64,0,YES,,bigint,,,SELECTED,f
+application,cities,6,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,SELECTED,f
+application,cities,7,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,SELECTED,f
+application,cities,8,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,SELECTED,f
+application,cities_archive,1,cityid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+application,cities_archive,2,cityname,character varying,50,,,NO,,character varying(50),,,ARCHIVE,f
+application,cities_archive,3,stateprovinceid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+application,cities_archive,4,location,text,,,,YES,,text,,,ARCHIVE,f
+application,cities_archive,5,latestrecordedpopulation,bigint,,64,0,YES,,bigint,,,ARCHIVE,f
+application,cities_archive,6,lasteditedby,integer,,32,0,NO,,integer,,,ARCHIVE,f
+application,cities_archive,7,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+application,cities_archive,8,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+application,countries,1,countryid,integer,,32,0,NO,,integer,PK,,SELECTED,t
+application,countries,2,countryname,character varying,60,,,NO,,character varying(60),,,SELECTED,t
+application,countries,3,formalname,character varying,60,,,NO,,character varying(60),,,SELECTED,f
+application,countries,4,isoalpha3code,character varying,3,,,YES,,character varying(3),,,SELECTED,f
+application,countries,5,isonumericcode,integer,,32,0,YES,,integer,,,SELECTED,f
+application,countries,6,countrytype,character varying,20,,,YES,,character varying(20),,,SELECTED,f
+application,countries,7,latestrecordedpopulation,bigint,,64,0,YES,,bigint,,,SELECTED,f
+application,countries,8,continent,character varying,30,,,NO,,character varying(30),,,SELECTED,f
+application,countries,9,region,character varying,30,,,NO,,character varying(30),,,SELECTED,f
+application,countries,10,subregion,character varying,30,,,NO,,character varying(30),,,SELECTED,f
+application,countries,11,border,text,,,,YES,,text,,,SELECTED,f
+application,countries,12,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,SELECTED,f
+application,countries,13,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,SELECTED,f
+application,countries,14,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,SELECTED,f
+application,countries_archive,1,countryid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+application,countries_archive,2,countryname,character varying,60,,,NO,,character varying(60),,,ARCHIVE,f
+application,countries_archive,3,formalname,character varying,60,,,NO,,character varying(60),,,ARCHIVE,f
+application,countries_archive,4,isoalpha3code,character varying,3,,,YES,,character varying(3),,,ARCHIVE,f
+application,countries_archive,5,isonumericcode,integer,,32,0,YES,,integer,,,ARCHIVE,f
+application,countries_archive,6,countrytype,character varying,20,,,YES,,character varying(20),,,ARCHIVE,f
+application,countries_archive,7,latestrecordedpopulation,bigint,,64,0,YES,,bigint,,,ARCHIVE,f
+application,countries_archive,8,continent,character varying,30,,,NO,,character varying(30),,,ARCHIVE,f
+application,countries_archive,9,region,character varying,30,,,NO,,character varying(30),,,ARCHIVE,f
+application,countries_archive,10,subregion,character varying,30,,,NO,,character varying(30),,,ARCHIVE,f
+application,countries_archive,11,border,text,,,,YES,,text,,,ARCHIVE,f
+application,countries_archive,12,lasteditedby,integer,,32,0,NO,,integer,,,ARCHIVE,f
+application,countries_archive,13,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+application,countries_archive,14,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+application,deliverymethods,1,deliverymethodid,integer,,32,0,NO,,integer,PK,,NOT SELECTED,f
+application,deliverymethods,2,deliverymethodname,character varying,50,,,NO,,character varying(50),,,NOT SELECTED,f
+application,deliverymethods,3,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,NOT SELECTED,f
+application,deliverymethods,4,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,NOT SELECTED,f
+application,deliverymethods,5,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,NOT SELECTED,f
+application,deliverymethods_archive,1,deliverymethodid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+application,deliverymethods_archive,2,deliverymethodname,character varying,50,,,NO,,character varying(50),,,ARCHIVE,f
+application,deliverymethods_archive,3,lasteditedby,integer,,32,0,NO,,integer,,,ARCHIVE,f
+application,deliverymethods_archive,4,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+application,deliverymethods_archive,5,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+application,paymentmethods,1,paymentmethodid,integer,,32,0,NO,,integer,PK,,NOT SELECTED,f
+application,paymentmethods,2,paymentmethodname,character varying,50,,,NO,,character varying(50),,,NOT SELECTED,f
+application,paymentmethods,3,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,NOT SELECTED,f
+application,paymentmethods,4,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,NOT SELECTED,f
+application,paymentmethods,5,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,NOT SELECTED,f
+application,paymentmethods_archive,1,paymentmethodid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+application,paymentmethods_archive,2,paymentmethodname,character varying,50,,,NO,,character varying(50),,,ARCHIVE,f
+application,paymentmethods_archive,3,lasteditedby,integer,,32,0,NO,,integer,,,ARCHIVE,f
+application,paymentmethods_archive,4,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+application,paymentmethods_archive,5,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+application,people,1,personid,integer,,32,0,NO,,integer,PK,,SELECTED,t
+application,people,2,fullname,character varying,50,,,NO,,character varying(50),,,SELECTED,t
+application,people,3,preferredname,character varying,50,,,NO,,character varying(50),,,SELECTED,f
+application,people,4,searchname,character varying,101,,,NO,,character varying(101),,,SELECTED,f
+application,people,5,ispermittedtologon,boolean,,,,NO,,boolean,,,SELECTED,f
+application,people,6,logonname,character varying,50,,,YES,,character varying(50),,,SELECTED,f
+application,people,7,isexternallogonprovider,boolean,,,,NO,,boolean,,,SELECTED,f
+application,people,8,hashedpassword,bytea,,,,YES,,bytea,,,SELECTED,f
+application,people,9,issystemuser,boolean,,,,NO,,boolean,,,SELECTED,f
+application,people,10,isemployee,boolean,,,,NO,,boolean,,,SELECTED,f
+application,people,11,issalesperson,boolean,,,,NO,,boolean,,,SELECTED,f
+application,people,12,userpreferences,text,,,,YES,,text,,,SELECTED,f
+application,people,13,phonenumber,character varying,20,,,YES,,character varying(20),,,SELECTED,f
+application,people,14,faxnumber,character varying,20,,,YES,,character varying(20),,,SELECTED,f
+application,people,15,emailaddress,character varying,256,,,YES,,character varying(256),,,SELECTED,f
+application,people,16,photo,bytea,,,,YES,,bytea,,,SELECTED,f
+application,people,17,customfields,text,,,,YES,,text,,,SELECTED,f
+application,people,18,otherlanguages,text,,,,YES,,text,,,SELECTED,f
+application,people,19,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,SELECTED,f
+application,people,20,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,SELECTED,f
+application,people,21,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,SELECTED,f
+application,people_archive,1,personid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+application,people_archive,2,fullname,character varying,50,,,NO,,character varying(50),,,ARCHIVE,f
+application,people_archive,3,preferredname,character varying,50,,,NO,,character varying(50),,,ARCHIVE,f
+application,people_archive,4,searchname,character varying,101,,,NO,,character varying(101),,,ARCHIVE,f
+application,people_archive,5,ispermittedtologon,boolean,,,,NO,,boolean,,,ARCHIVE,f
+application,people_archive,6,logonname,character varying,50,,,YES,,character varying(50),,,ARCHIVE,f
+application,people_archive,7,isexternallogonprovider,boolean,,,,NO,,boolean,,,ARCHIVE,f
+application,people_archive,8,hashedpassword,bytea,,,,YES,,bytea,,,ARCHIVE,f
+application,people_archive,9,issystemuser,boolean,,,,NO,,boolean,,,ARCHIVE,f
+application,people_archive,10,isemployee,boolean,,,,NO,,boolean,,,ARCHIVE,f
+application,people_archive,11,issalesperson,boolean,,,,NO,,boolean,,,ARCHIVE,f
+application,people_archive,12,userpreferences,text,,,,YES,,text,,,ARCHIVE,f
+application,people_archive,13,phonenumber,character varying,20,,,YES,,character varying(20),,,ARCHIVE,f
+application,people_archive,14,faxnumber,character varying,20,,,YES,,character varying(20),,,ARCHIVE,f
+application,people_archive,15,emailaddress,character varying,256,,,YES,,character varying(256),,,ARCHIVE,f
+application,people_archive,16,photo,bytea,,,,YES,,bytea,,,ARCHIVE,f
+application,people_archive,17,customfields,text,,,,YES,,text,,,ARCHIVE,f
+application,people_archive,18,otherlanguages,text,,,,YES,,text,,,ARCHIVE,f
+application,people_archive,19,lasteditedby,integer,,32,0,NO,,integer,,,ARCHIVE,f
+application,people_archive,20,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+application,people_archive,21,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+application,stateprovinces,1,stateprovinceid,integer,,32,0,NO,,integer,PK,,SELECTED,t
+application,stateprovinces,2,stateprovincecode,character varying,5,,,NO,,character varying(5),,,SELECTED,f
+application,stateprovinces,3,stateprovincename,character varying,50,,,NO,,character varying(50),,,SELECTED,t
+application,stateprovinces,4,countryid,integer,,32,0,NO,,integer,FK,application.countries.countryid,SELECTED,t
+application,stateprovinces,5,salesterritory,character varying,50,,,NO,,character varying(50),,,SELECTED,f
+application,stateprovinces,6,border,text,,,,YES,,text,,,SELECTED,f
+application,stateprovinces,7,latestrecordedpopulation,bigint,,64,0,YES,,bigint,,,SELECTED,f
+application,stateprovinces,8,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,SELECTED,f
+application,stateprovinces,9,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,SELECTED,f
+application,stateprovinces,10,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,SELECTED,f
+application,stateprovinces_archive,1,stateprovinceid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+application,stateprovinces_archive,2,stateprovincecode,character varying,5,,,NO,,character varying(5),,,ARCHIVE,f
+application,stateprovinces_archive,3,stateprovincename,character varying,50,,,NO,,character varying(50),,,ARCHIVE,f
+application,stateprovinces_archive,4,countryid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+application,stateprovinces_archive,5,salesterritory,character varying,50,,,NO,,character varying(50),,,ARCHIVE,f
+application,stateprovinces_archive,6,border,text,,,,YES,,text,,,ARCHIVE,f
+application,stateprovinces_archive,7,latestrecordedpopulation,bigint,,64,0,YES,,bigint,,,ARCHIVE,f
+application,stateprovinces_archive,8,lasteditedby,integer,,32,0,NO,,integer,,,ARCHIVE,f
+application,stateprovinces_archive,9,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+application,stateprovinces_archive,10,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+application,systemparameters,1,systemparameterid,integer,,32,0,NO,,integer,PK,,NOT SELECTED,f
+application,systemparameters,2,deliveryaddressline1,character varying,60,,,NO,,character varying(60),,,NOT SELECTED,f
+application,systemparameters,3,deliveryaddressline2,character varying,60,,,YES,,character varying(60),,,NOT SELECTED,f
+application,systemparameters,4,deliverycityid,integer,,32,0,NO,,integer,FK,application.cities.cityid,NOT SELECTED,f
+application,systemparameters,5,deliverypostalcode,character varying,10,,,NO,,character varying(10),,,NOT SELECTED,f
+application,systemparameters,6,deliverylocation,text,,,,NO,,text,,,NOT SELECTED,f
+application,systemparameters,7,postaladdressline1,character varying,60,,,NO,,character varying(60),,,NOT SELECTED,f
+application,systemparameters,8,postaladdressline2,character varying,60,,,YES,,character varying(60),,,NOT SELECTED,f
+application,systemparameters,9,postalcityid,integer,,32,0,NO,,integer,FK,application.cities.cityid,NOT SELECTED,f
+application,systemparameters,10,postalpostalcode,character varying,10,,,NO,,character varying(10),,,NOT SELECTED,f
+application,systemparameters,11,applicationsettings,text,,,,NO,,text,,,NOT SELECTED,f
+application,systemparameters,12,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,NOT SELECTED,f
+application,systemparameters,13,lasteditedwhen,timestamp without time zone,,,,NO,,timestamp without time zone,,,NOT SELECTED,f
+application,transactiontypes,1,transactiontypeid,integer,,32,0,NO,,integer,PK,,NOT SELECTED,f
+application,transactiontypes,2,transactiontypename,character varying,50,,,NO,,character varying(50),,,NOT SELECTED,f
+application,transactiontypes,3,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,NOT SELECTED,f
+application,transactiontypes,4,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,NOT SELECTED,f
+application,transactiontypes,5,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,NOT SELECTED,f
+application,transactiontypes_archive,1,transactiontypeid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+application,transactiontypes_archive,2,transactiontypename,character varying,50,,,NO,,character varying(50),,,ARCHIVE,f
+application,transactiontypes_archive,3,lasteditedby,integer,,32,0,NO,,integer,,,ARCHIVE,f
+application,transactiontypes_archive,4,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+application,transactiontypes_archive,5,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+purchasing,purchaseorderlines,1,purchaseorderlineid,integer,,32,0,NO,,integer,PK,,NOT SELECTED,f
+purchasing,purchaseorderlines,2,purchaseorderid,integer,,32,0,NO,,integer,FK,purchasing.purchaseorders.purchaseorderid,NOT SELECTED,f
+purchasing,purchaseorderlines,3,stockitemid,integer,,32,0,NO,,integer,FK,warehouse.stockitems.stockitemid,NOT SELECTED,f
+purchasing,purchaseorderlines,4,orderedouters,integer,,32,0,NO,,integer,,,NOT SELECTED,f
+purchasing,purchaseorderlines,5,description,character varying,100,,,NO,,character varying(100),,,NOT SELECTED,f
+purchasing,purchaseorderlines,6,receivedouters,integer,,32,0,NO,,integer,,,NOT SELECTED,f
+purchasing,purchaseorderlines,7,packagetypeid,integer,,32,0,NO,,integer,FK,warehouse.packagetypes.packagetypeid,NOT SELECTED,f
+purchasing,purchaseorderlines,8,expectedunitpriceperouter,numeric,,18,2,YES,,"numeric(18,2)",,,NOT SELECTED,f
+purchasing,purchaseorderlines,9,lastreceiptdate,date,,,,YES,,date,,,NOT SELECTED,f
+purchasing,purchaseorderlines,10,isorderlinefinalized,boolean,,,,NO,,boolean,,,NOT SELECTED,f
+purchasing,purchaseorderlines,11,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,NOT SELECTED,f
+purchasing,purchaseorderlines,12,lasteditedwhen,timestamp without time zone,,,,NO,,timestamp without time zone,,,NOT SELECTED,f
+purchasing,purchaseorders,1,purchaseorderid,integer,,32,0,NO,,integer,PK,,NOT SELECTED,f
+purchasing,purchaseorders,2,supplierid,integer,,32,0,NO,,integer,FK,purchasing.suppliers.supplierid,NOT SELECTED,f
+purchasing,purchaseorders,3,orderdate,date,,,,NO,,date,,,NOT SELECTED,f
+purchasing,purchaseorders,4,deliverymethodid,integer,,32,0,NO,,integer,FK,application.deliverymethods.deliverymethodid,NOT SELECTED,f
+purchasing,purchaseorders,5,contactpersonid,integer,,32,0,NO,,integer,FK,application.people.personid,NOT SELECTED,f
+purchasing,purchaseorders,6,expecteddeliverydate,date,,,,YES,,date,,,NOT SELECTED,f
+purchasing,purchaseorders,7,supplierreference,character varying,20,,,YES,,character varying(20),,,NOT SELECTED,f
+purchasing,purchaseorders,8,isorderfinalized,boolean,,,,NO,,boolean,,,NOT SELECTED,f
+purchasing,purchaseorders,9,comments,text,,,,YES,,text,,,NOT SELECTED,f
+purchasing,purchaseorders,10,internalcomments,text,,,,YES,,text,,,NOT SELECTED,f
+purchasing,purchaseorders,11,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,NOT SELECTED,f
+purchasing,purchaseorders,12,lasteditedwhen,timestamp without time zone,,,,NO,,timestamp without time zone,,,NOT SELECTED,f
+purchasing,suppliercategories,1,suppliercategoryid,integer,,32,0,NO,,integer,PK,,NOT SELECTED,f
+purchasing,suppliercategories,2,suppliercategoryname,character varying,50,,,NO,,character varying(50),,,NOT SELECTED,f
+purchasing,suppliercategories,3,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,NOT SELECTED,f
+purchasing,suppliercategories,4,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,NOT SELECTED,f
+purchasing,suppliercategories,5,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,NOT SELECTED,f
+purchasing,suppliercategories_archive,1,suppliercategoryid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+purchasing,suppliercategories_archive,2,suppliercategoryname,character varying,50,,,NO,,character varying(50),,,ARCHIVE,f
+purchasing,suppliercategories_archive,3,lasteditedby,integer,,32,0,NO,,integer,,,ARCHIVE,f
+purchasing,suppliercategories_archive,4,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+purchasing,suppliercategories_archive,5,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+purchasing,suppliers,1,supplierid,integer,,32,0,NO,,integer,PK,,NOT SELECTED,f
+purchasing,suppliers,2,suppliername,character varying,100,,,NO,,character varying(100),,,NOT SELECTED,f
+purchasing,suppliers,3,suppliercategoryid,integer,,32,0,NO,,integer,FK,purchasing.suppliercategories.suppliercategoryid,NOT SELECTED,f
+purchasing,suppliers,4,primarycontactpersonid,integer,,32,0,NO,,integer,FK,application.people.personid,NOT SELECTED,f
+purchasing,suppliers,5,alternatecontactpersonid,integer,,32,0,NO,,integer,FK,application.people.personid,NOT SELECTED,f
+purchasing,suppliers,6,deliverymethodid,integer,,32,0,YES,,integer,FK,application.deliverymethods.deliverymethodid,NOT SELECTED,f
+purchasing,suppliers,7,deliverycityid,integer,,32,0,NO,,integer,FK,application.cities.cityid,NOT SELECTED,f
+purchasing,suppliers,8,postalcityid,integer,,32,0,NO,,integer,FK,application.cities.cityid,NOT SELECTED,f
+purchasing,suppliers,9,supplierreference,character varying,20,,,YES,,character varying(20),,,NOT SELECTED,f
+purchasing,suppliers,10,bankaccountname,character varying,50,,,YES,,character varying(50),,,NOT SELECTED,f
+purchasing,suppliers,11,bankaccountbranch,character varying,50,,,YES,,character varying(50),,,NOT SELECTED,f
+purchasing,suppliers,12,bankaccountcode,character varying,20,,,YES,,character varying(20),,,NOT SELECTED,f
+purchasing,suppliers,13,bankaccountnumber,character varying,20,,,YES,,character varying(20),,,NOT SELECTED,f
+purchasing,suppliers,14,bankinternationalcode,character varying,20,,,YES,,character varying(20),,,NOT SELECTED,f
+purchasing,suppliers,15,paymentdays,integer,,32,0,NO,,integer,,,NOT SELECTED,f
+purchasing,suppliers,16,internalcomments,text,,,,YES,,text,,,NOT SELECTED,f
+purchasing,suppliers,17,phonenumber,character varying,20,,,NO,,character varying(20),,,NOT SELECTED,f
+purchasing,suppliers,18,faxnumber,character varying,20,,,NO,,character varying(20),,,NOT SELECTED,f
+purchasing,suppliers,19,websiteurl,character varying,256,,,NO,,character varying(256),,,NOT SELECTED,f
+purchasing,suppliers,20,deliveryaddressline1,character varying,60,,,NO,,character varying(60),,,NOT SELECTED,f
+purchasing,suppliers,21,deliveryaddressline2,character varying,60,,,YES,,character varying(60),,,NOT SELECTED,f
+purchasing,suppliers,22,deliverypostalcode,character varying,10,,,NO,,character varying(10),,,NOT SELECTED,f
+purchasing,suppliers,23,deliverylocation,text,,,,YES,,text,,,NOT SELECTED,f
+purchasing,suppliers,24,postaladdressline1,character varying,60,,,NO,,character varying(60),,,NOT SELECTED,f
+purchasing,suppliers,25,postaladdressline2,character varying,60,,,YES,,character varying(60),,,NOT SELECTED,f
+purchasing,suppliers,26,postalpostalcode,character varying,10,,,NO,,character varying(10),,,NOT SELECTED,f
+purchasing,suppliers,27,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,NOT SELECTED,f
+purchasing,suppliers,28,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,NOT SELECTED,f
+purchasing,suppliers,29,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,NOT SELECTED,f
+purchasing,suppliers_archive,1,supplierid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+purchasing,suppliers_archive,2,suppliername,character varying,100,,,NO,,character varying(100),,,ARCHIVE,f
+purchasing,suppliers_archive,3,suppliercategoryid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+purchasing,suppliers_archive,4,primarycontactpersonid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+purchasing,suppliers_archive,5,alternatecontactpersonid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+purchasing,suppliers_archive,6,deliverymethodid,integer,,32,0,YES,,integer,,,ARCHIVE,f
+purchasing,suppliers_archive,7,deliverycityid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+purchasing,suppliers_archive,8,postalcityid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+purchasing,suppliers_archive,9,supplierreference,character varying,20,,,YES,,character varying(20),,,ARCHIVE,f
+purchasing,suppliers_archive,10,bankaccountname,character varying,50,,,YES,,character varying(50),,,ARCHIVE,f
+purchasing,suppliers_archive,11,bankaccountbranch,character varying,50,,,YES,,character varying(50),,,ARCHIVE,f
+purchasing,suppliers_archive,12,bankaccountcode,character varying,20,,,YES,,character varying(20),,,ARCHIVE,f
+purchasing,suppliers_archive,13,bankaccountnumber,character varying,20,,,YES,,character varying(20),,,ARCHIVE,f
+purchasing,suppliers_archive,14,bankinternationalcode,character varying,20,,,YES,,character varying(20),,,ARCHIVE,f
+purchasing,suppliers_archive,15,paymentdays,integer,,32,0,NO,,integer,,,ARCHIVE,f
+purchasing,suppliers_archive,16,internalcomments,text,,,,YES,,text,,,ARCHIVE,f
+purchasing,suppliers_archive,17,phonenumber,character varying,20,,,NO,,character varying(20),,,ARCHIVE,f
+purchasing,suppliers_archive,18,faxnumber,character varying,20,,,NO,,character varying(20),,,ARCHIVE,f
+purchasing,suppliers_archive,19,websiteurl,character varying,256,,,NO,,character varying(256),,,ARCHIVE,f
+purchasing,suppliers_archive,20,deliveryaddressline1,character varying,60,,,NO,,character varying(60),,,ARCHIVE,f
+purchasing,suppliers_archive,21,deliveryaddressline2,character varying,60,,,YES,,character varying(60),,,ARCHIVE,f
+purchasing,suppliers_archive,22,deliverypostalcode,character varying,10,,,NO,,character varying(10),,,ARCHIVE,f
+purchasing,suppliers_archive,23,deliverylocation,text,,,,YES,,text,,,ARCHIVE,f
+purchasing,suppliers_archive,24,postaladdressline1,character varying,60,,,NO,,character varying(60),,,ARCHIVE,f
+purchasing,suppliers_archive,25,postaladdressline2,character varying,60,,,YES,,character varying(60),,,ARCHIVE,f
+purchasing,suppliers_archive,26,postalpostalcode,character varying,10,,,NO,,character varying(10),,,ARCHIVE,f
+purchasing,suppliers_archive,27,lasteditedby,integer,,32,0,NO,,integer,,,ARCHIVE,f
+purchasing,suppliers_archive,28,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+purchasing,suppliers_archive,29,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+purchasing,suppliertransactions,1,suppliertransactionid,integer,,32,0,NO,,integer,PK,,NOT SELECTED,f
+purchasing,suppliertransactions,2,supplierid,integer,,32,0,NO,,integer,FK,purchasing.suppliers.supplierid,NOT SELECTED,f
+purchasing,suppliertransactions,3,transactiontypeid,integer,,32,0,NO,,integer,FK,application.transactiontypes.transactiontypeid,NOT SELECTED,f
+purchasing,suppliertransactions,4,purchaseorderid,integer,,32,0,YES,,integer,FK,purchasing.purchaseorders.purchaseorderid,NOT SELECTED,f
+purchasing,suppliertransactions,5,paymentmethodid,integer,,32,0,YES,,integer,FK,application.paymentmethods.paymentmethodid,NOT SELECTED,f
+purchasing,suppliertransactions,6,supplierinvoicenumber,character varying,20,,,YES,,character varying(20),,,NOT SELECTED,f
+purchasing,suppliertransactions,7,transactiondate,date,,,,NO,,date,,,NOT SELECTED,f
+purchasing,suppliertransactions,8,amountexcludingtax,numeric,,18,2,NO,,"numeric(18,2)",,,NOT SELECTED,f
+purchasing,suppliertransactions,9,taxamount,numeric,,18,2,NO,,"numeric(18,2)",,,NOT SELECTED,f
+purchasing,suppliertransactions,10,transactionamount,numeric,,18,2,NO,,"numeric(18,2)",,,NOT SELECTED,f
+purchasing,suppliertransactions,11,outstandingbalance,numeric,,18,2,NO,,"numeric(18,2)",,,NOT SELECTED,f
+purchasing,suppliertransactions,12,finalizationdate,date,,,,YES,,date,,,NOT SELECTED,f
+purchasing,suppliertransactions,13,isfinalized,boolean,,,,YES,,boolean,,,NOT SELECTED,f
+purchasing,suppliertransactions,14,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,NOT SELECTED,f
+purchasing,suppliertransactions,15,lasteditedwhen,timestamp without time zone,,,,NO,,timestamp without time zone,,,NOT SELECTED,f
+sales,buyinggroups,1,buyinggroupid,integer,,32,0,NO,,integer,PK,,SELECTED,t
+sales,buyinggroups,2,buyinggroupname,character varying,50,,,NO,,character varying(50),,,SELECTED,t
+sales,buyinggroups,3,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,SELECTED,f
+sales,buyinggroups,4,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,SELECTED,f
+sales,buyinggroups,5,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,SELECTED,f
+sales,buyinggroups_archive,1,buyinggroupid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+sales,buyinggroups_archive,2,buyinggroupname,character varying,50,,,NO,,character varying(50),,,ARCHIVE,f
+sales,buyinggroups_archive,3,lasteditedby,integer,,32,0,NO,,integer,,,ARCHIVE,f
+sales,buyinggroups_archive,4,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+sales,buyinggroups_archive,5,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+sales,customercategories,1,customercategoryid,integer,,32,0,NO,,integer,PK,,SELECTED,t
+sales,customercategories,2,customercategoryname,character varying,50,,,NO,,character varying(50),,,SELECTED,t
+sales,customercategories,3,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,SELECTED,f
+sales,customercategories,4,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,SELECTED,f
+sales,customercategories,5,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,SELECTED,f
+sales,customercategories_archive,1,customercategoryid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+sales,customercategories_archive,2,customercategoryname,character varying,50,,,NO,,character varying(50),,,ARCHIVE,f
+sales,customercategories_archive,3,lasteditedby,integer,,32,0,NO,,integer,,,ARCHIVE,f
+sales,customercategories_archive,4,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+sales,customercategories_archive,5,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+sales,customers,1,customerid,integer,,32,0,NO,,integer,PK,,SELECTED,t
+sales,customers,2,customername,character varying,100,,,NO,,character varying(100),,,SELECTED,t
+sales,customers,3,billtocustomerid,integer,,32,0,NO,,integer,FK,sales.customers.customerid,SELECTED,f
+sales,customers,4,customercategoryid,integer,,32,0,NO,,integer,FK,sales.customercategories.customercategoryid,SELECTED,t
+sales,customers,5,buyinggroupid,integer,,32,0,YES,,integer,FK,sales.buyinggroups.buyinggroupid,SELECTED,t
+sales,customers,6,primarycontactpersonid,integer,,32,0,NO,,integer,FK,application.people.personid,SELECTED,f
+sales,customers,7,alternatecontactpersonid,integer,,32,0,YES,,integer,FK,application.people.personid,SELECTED,f
+sales,customers,8,deliverymethodid,integer,,32,0,NO,,integer,FK,application.deliverymethods.deliverymethodid,SELECTED,f
+sales,customers,9,deliverycityid,integer,,32,0,NO,,integer,FK,application.cities.cityid,SELECTED,t
+sales,customers,10,postalcityid,integer,,32,0,NO,,integer,FK,application.cities.cityid,SELECTED,f
+sales,customers,11,creditlimit,numeric,,18,2,YES,,"numeric(18,2)",,,SELECTED,f
+sales,customers,12,accountopeneddate,date,,,,NO,,date,,,SELECTED,f
+sales,customers,13,standarddiscountpercentage,numeric,,18,3,NO,,"numeric(18,3)",,,SELECTED,f
+sales,customers,14,isstatementsent,boolean,,,,NO,,boolean,,,SELECTED,f
+sales,customers,15,isoncredithold,boolean,,,,NO,,boolean,,,SELECTED,f
+sales,customers,16,paymentdays,integer,,32,0,NO,,integer,,,SELECTED,f
+sales,customers,17,phonenumber,character varying,20,,,NO,,character varying(20),,,SELECTED,f
+sales,customers,18,faxnumber,character varying,20,,,NO,,character varying(20),,,SELECTED,f
+sales,customers,19,deliveryrun,character varying,5,,,YES,,character varying(5),,,SELECTED,f
+sales,customers,20,runposition,character varying,5,,,YES,,character varying(5),,,SELECTED,f
+sales,customers,21,websiteurl,character varying,256,,,NO,,character varying(256),,,SELECTED,f
+sales,customers,22,deliveryaddressline1,character varying,60,,,NO,,character varying(60),,,SELECTED,f
+sales,customers,23,deliveryaddressline2,character varying,60,,,YES,,character varying(60),,,SELECTED,f
+sales,customers,24,deliverypostalcode,character varying,10,,,NO,,character varying(10),,,SELECTED,f
+sales,customers,25,deliverylocation,text,,,,YES,,text,,,SELECTED,f
+sales,customers,26,postaladdressline1,character varying,60,,,NO,,character varying(60),,,SELECTED,f
+sales,customers,27,postaladdressline2,character varying,60,,,YES,,character varying(60),,,SELECTED,f
+sales,customers,28,postalpostalcode,character varying,10,,,NO,,character varying(10),,,SELECTED,f
+sales,customers,29,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,SELECTED,f
+sales,customers,30,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,SELECTED,f
+sales,customers,31,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,SELECTED,f
+sales,customers_archive,1,customerid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+sales,customers_archive,2,customername,character varying,100,,,NO,,character varying(100),,,ARCHIVE,f
+sales,customers_archive,3,billtocustomerid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+sales,customers_archive,4,customercategoryid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+sales,customers_archive,5,buyinggroupid,integer,,32,0,YES,,integer,,,ARCHIVE,f
+sales,customers_archive,6,primarycontactpersonid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+sales,customers_archive,7,alternatecontactpersonid,integer,,32,0,YES,,integer,,,ARCHIVE,f
+sales,customers_archive,8,deliverymethodid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+sales,customers_archive,9,deliverycityid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+sales,customers_archive,10,postalcityid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+sales,customers_archive,11,creditlimit,numeric,,18,2,YES,,"numeric(18,2)",,,ARCHIVE,f
+sales,customers_archive,12,accountopeneddate,date,,,,NO,,date,,,ARCHIVE,f
+sales,customers_archive,13,standarddiscountpercentage,numeric,,18,3,NO,,"numeric(18,3)",,,ARCHIVE,f
+sales,customers_archive,14,isstatementsent,boolean,,,,NO,,boolean,,,ARCHIVE,f
+sales,customers_archive,15,isoncredithold,boolean,,,,NO,,boolean,,,ARCHIVE,f
+sales,customers_archive,16,paymentdays,integer,,32,0,NO,,integer,,,ARCHIVE,f
+sales,customers_archive,17,phonenumber,character varying,20,,,NO,,character varying(20),,,ARCHIVE,f
+sales,customers_archive,18,faxnumber,character varying,20,,,NO,,character varying(20),,,ARCHIVE,f
+sales,customers_archive,19,deliveryrun,character varying,5,,,YES,,character varying(5),,,ARCHIVE,f
+sales,customers_archive,20,runposition,character varying,5,,,YES,,character varying(5),,,ARCHIVE,f
+sales,customers_archive,21,websiteurl,character varying,256,,,NO,,character varying(256),,,ARCHIVE,f
+sales,customers_archive,22,deliveryaddressline1,character varying,60,,,NO,,character varying(60),,,ARCHIVE,f
+sales,customers_archive,23,deliveryaddressline2,character varying,60,,,YES,,character varying(60),,,ARCHIVE,f
+sales,customers_archive,24,deliverypostalcode,character varying,10,,,NO,,character varying(10),,,ARCHIVE,f
+sales,customers_archive,25,deliverylocation,text,,,,YES,,text,,,ARCHIVE,f
+sales,customers_archive,26,postaladdressline1,character varying,60,,,NO,,character varying(60),,,ARCHIVE,f
+sales,customers_archive,27,postaladdressline2,character varying,60,,,YES,,character varying(60),,,ARCHIVE,f
+sales,customers_archive,28,postalpostalcode,character varying,10,,,NO,,character varying(10),,,ARCHIVE,f
+sales,customers_archive,29,lasteditedby,integer,,32,0,NO,,integer,,,ARCHIVE,f
+sales,customers_archive,30,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+sales,customers_archive,31,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+sales,customertransactions,1,customertransactionid,integer,,32,0,NO,,integer,PK,,NOT SELECTED,f
+sales,customertransactions,2,customerid,integer,,32,0,NO,,integer,FK,sales.customers.customerid,NOT SELECTED,f
+sales,customertransactions,3,transactiontypeid,integer,,32,0,NO,,integer,FK,application.transactiontypes.transactiontypeid,NOT SELECTED,f
+sales,customertransactions,4,invoiceid,integer,,32,0,YES,,integer,FK,sales.invoices.invoiceid,NOT SELECTED,f
+sales,customertransactions,5,paymentmethodid,integer,,32,0,YES,,integer,FK,application.paymentmethods.paymentmethodid,NOT SELECTED,f
+sales,customertransactions,6,transactiondate,date,,,,NO,,date,,,NOT SELECTED,f
+sales,customertransactions,7,amountexcludingtax,numeric,,18,2,NO,,"numeric(18,2)",,,NOT SELECTED,f
+sales,customertransactions,8,taxamount,numeric,,18,2,NO,,"numeric(18,2)",,,NOT SELECTED,f
+sales,customertransactions,9,transactionamount,numeric,,18,2,NO,,"numeric(18,2)",,,NOT SELECTED,f
+sales,customertransactions,10,outstandingbalance,numeric,,18,2,NO,,"numeric(18,2)",,,NOT SELECTED,f
+sales,customertransactions,11,finalizationdate,date,,,,YES,,date,,,NOT SELECTED,f
+sales,customertransactions,12,isfinalized,boolean,,,,YES,,boolean,,,NOT SELECTED,f
+sales,customertransactions,13,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,NOT SELECTED,f
+sales,customertransactions,14,lasteditedwhen,timestamp without time zone,,,,NO,,timestamp without time zone,,,NOT SELECTED,f
+sales,invoicelines,1,invoicelineid,integer,,32,0,NO,,integer,PK,,SELECTED,t
+sales,invoicelines,2,invoiceid,integer,,32,0,NO,,integer,FK,sales.invoices.invoiceid,SELECTED,t
+sales,invoicelines,3,stockitemid,integer,,32,0,NO,,integer,FK,warehouse.stockitems.stockitemid,SELECTED,t
+sales,invoicelines,4,description,character varying,100,,,NO,,character varying(100),,,SELECTED,f
+sales,invoicelines,5,packagetypeid,integer,,32,0,NO,,integer,FK,warehouse.packagetypes.packagetypeid,SELECTED,t
+sales,invoicelines,6,quantity,integer,,32,0,NO,,integer,,,SELECTED,t
+sales,invoicelines,7,unitprice,numeric,,18,2,YES,,"numeric(18,2)",,,SELECTED,f
+sales,invoicelines,8,taxrate,numeric,,18,3,NO,,"numeric(18,3)",,,SELECTED,f
+sales,invoicelines,9,taxamount,numeric,,18,2,NO,,"numeric(18,2)",,,SELECTED,t
+sales,invoicelines,10,lineprofit,numeric,,18,2,NO,,"numeric(18,2)",,,SELECTED,t
+sales,invoicelines,11,extendedprice,numeric,,18,2,NO,,"numeric(18,2)",,,SELECTED,t
+sales,invoicelines,12,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,SELECTED,f
+sales,invoicelines,13,lasteditedwhen,timestamp without time zone,,,,NO,,timestamp without time zone,,,SELECTED,f
+sales,invoices,1,invoiceid,integer,,32,0,NO,,integer,PK,,SELECTED,t
+sales,invoices,2,customerid,integer,,32,0,NO,,integer,FK,sales.customers.customerid,SELECTED,t
+sales,invoices,3,billtocustomerid,integer,,32,0,NO,,integer,FK,sales.customers.customerid,SELECTED,t
+sales,invoices,4,orderid,integer,,32,0,YES,,integer,FK,sales.orders.orderid,SELECTED,f
+sales,invoices,5,deliverymethodid,integer,,32,0,NO,,integer,FK,application.deliverymethods.deliverymethodid,SELECTED,f
+sales,invoices,6,contactpersonid,integer,,32,0,NO,,integer,FK,application.people.personid,SELECTED,f
+sales,invoices,7,accountspersonid,integer,,32,0,NO,,integer,FK,application.people.personid,SELECTED,f
+sales,invoices,8,salespersonpersonid,integer,,32,0,NO,,integer,FK,application.people.personid,SELECTED,t
+sales,invoices,9,packedbypersonid,integer,,32,0,NO,,integer,FK,application.people.personid,SELECTED,f
+sales,invoices,10,invoicedate,date,,,,NO,,date,,,SELECTED,t
+sales,invoices,11,customerpurchaseordernumber,character varying,20,,,YES,,character varying(20),,,SELECTED,f
+sales,invoices,12,iscreditnote,boolean,,,,NO,,boolean,,,SELECTED,f
+sales,invoices,13,creditnotereason,text,,,,YES,,text,,,SELECTED,f
+sales,invoices,14,comments,text,,,,YES,,text,,,SELECTED,f
+sales,invoices,15,deliveryinstructions,text,,,,YES,,text,,,SELECTED,f
+sales,invoices,16,internalcomments,text,,,,YES,,text,,,SELECTED,f
+sales,invoices,17,totaldryitems,integer,,32,0,NO,,integer,,,SELECTED,f
+sales,invoices,18,totalchilleritems,integer,,32,0,NO,,integer,,,SELECTED,f
+sales,invoices,19,deliveryrun,character varying,5,,,YES,,character varying(5),,,SELECTED,f
+sales,invoices,20,runposition,character varying,5,,,YES,,character varying(5),,,SELECTED,f
+sales,invoices,21,returneddeliverydata,text,,,,YES,,text,,,SELECTED,f
+sales,invoices,22,confirmeddeliverytime,timestamp without time zone,,,,YES,,timestamp without time zone,,,SELECTED,f
+sales,invoices,23,confirmedreceivedby,character varying,4000,,,YES,,character varying(4000),,,SELECTED,f
+sales,invoices,24,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,SELECTED,f
+sales,invoices,25,lasteditedwhen,timestamp without time zone,,,,NO,,timestamp without time zone,,,SELECTED,f
+sales,orderlines,1,orderlineid,integer,,32,0,NO,,integer,PK,,NOT SELECTED,f
+sales,orderlines,2,orderid,integer,,32,0,NO,,integer,FK,sales.orders.orderid,NOT SELECTED,f
+sales,orderlines,3,stockitemid,integer,,32,0,NO,,integer,FK,warehouse.stockitems.stockitemid,NOT SELECTED,f
+sales,orderlines,4,description,character varying,100,,,NO,,character varying(100),,,NOT SELECTED,f
+sales,orderlines,5,packagetypeid,integer,,32,0,NO,,integer,FK,warehouse.packagetypes.packagetypeid,NOT SELECTED,f
+sales,orderlines,6,quantity,integer,,32,0,NO,,integer,,,NOT SELECTED,f
+sales,orderlines,7,unitprice,numeric,,18,2,YES,,"numeric(18,2)",,,NOT SELECTED,f
+sales,orderlines,8,taxrate,numeric,,18,3,NO,,"numeric(18,3)",,,NOT SELECTED,f
+sales,orderlines,9,pickedquantity,integer,,32,0,NO,,integer,,,NOT SELECTED,f
+sales,orderlines,10,pickingcompletedwhen,timestamp without time zone,,,,YES,,timestamp without time zone,,,NOT SELECTED,f
+sales,orderlines,11,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,NOT SELECTED,f
+sales,orderlines,12,lasteditedwhen,timestamp without time zone,,,,NO,,timestamp without time zone,,,NOT SELECTED,f
+sales,orders,1,orderid,integer,,32,0,NO,,integer,PK,,NOT SELECTED,f
+sales,orders,2,customerid,integer,,32,0,NO,,integer,FK,sales.customers.customerid,NOT SELECTED,f
+sales,orders,3,salespersonpersonid,integer,,32,0,NO,,integer,FK,application.people.personid,NOT SELECTED,f
+sales,orders,4,pickedbypersonid,integer,,32,0,YES,,integer,FK,application.people.personid,NOT SELECTED,f
+sales,orders,5,contactpersonid,integer,,32,0,NO,,integer,FK,application.people.personid,NOT SELECTED,f
+sales,orders,6,backorderorderid,integer,,32,0,YES,,integer,FK,sales.orders.orderid,NOT SELECTED,f
+sales,orders,7,orderdate,date,,,,NO,,date,,,NOT SELECTED,f
+sales,orders,8,expecteddeliverydate,date,,,,NO,,date,,,NOT SELECTED,f
+sales,orders,9,customerpurchaseordernumber,character varying,20,,,YES,,character varying(20),,,NOT SELECTED,f
+sales,orders,10,isundersupplybackordered,boolean,,,,NO,,boolean,,,NOT SELECTED,f
+sales,orders,11,comments,text,,,,YES,,text,,,NOT SELECTED,f
+sales,orders,12,deliveryinstructions,text,,,,YES,,text,,,NOT SELECTED,f
+sales,orders,13,internalcomments,text,,,,YES,,text,,,NOT SELECTED,f
+sales,orders,14,pickingcompletedwhen,timestamp without time zone,,,,YES,,timestamp without time zone,,,NOT SELECTED,f
+sales,orders,15,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,NOT SELECTED,f
+sales,orders,16,lasteditedwhen,timestamp without time zone,,,,NO,,timestamp without time zone,,,NOT SELECTED,f
+sales,specialdeals,1,specialdealid,integer,,32,0,NO,,integer,PK,,NOT SELECTED,f
+sales,specialdeals,2,stockitemid,integer,,32,0,YES,,integer,FK,warehouse.stockitems.stockitemid,NOT SELECTED,f
+sales,specialdeals,3,customerid,integer,,32,0,YES,,integer,FK,sales.customers.customerid,NOT SELECTED,f
+sales,specialdeals,4,buyinggroupid,integer,,32,0,YES,,integer,FK,sales.buyinggroups.buyinggroupid,NOT SELECTED,f
+sales,specialdeals,5,customercategoryid,integer,,32,0,YES,,integer,FK,sales.customercategories.customercategoryid,NOT SELECTED,f
+sales,specialdeals,6,stockgroupid,integer,,32,0,YES,,integer,FK,warehouse.stockgroups.stockgroupid,NOT SELECTED,f
+sales,specialdeals,7,dealdescription,character varying,30,,,NO,,character varying(30),,,NOT SELECTED,f
+sales,specialdeals,8,startdate,date,,,,NO,,date,,,NOT SELECTED,f
+sales,specialdeals,9,enddate,date,,,,NO,,date,,,NOT SELECTED,f
+sales,specialdeals,10,discountamount,numeric,,18,2,YES,,"numeric(18,2)",,,NOT SELECTED,f
+sales,specialdeals,11,discountpercentage,numeric,,18,3,YES,,"numeric(18,3)",,,NOT SELECTED,f
+sales,specialdeals,12,unitprice,numeric,,18,2,YES,,"numeric(18,2)",,,NOT SELECTED,f
+sales,specialdeals,13,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,NOT SELECTED,f
+sales,specialdeals,14,lasteditedwhen,timestamp without time zone,,,,NO,,timestamp without time zone,,,NOT SELECTED,f
+warehouse,coldroomtemperatures,1,coldroomtemperatureid,bigint,,64,0,NO,,bigint,PK,,NOT SELECTED,f
+warehouse,coldroomtemperatures,2,coldroomsensornumber,integer,,32,0,NO,,integer,,,NOT SELECTED,f
+warehouse,coldroomtemperatures,3,recordedwhen,timestamp without time zone,,,,NO,,timestamp without time zone,,,NOT SELECTED,f
+warehouse,coldroomtemperatures,4,temperature,numeric,,10,2,NO,,"numeric(10,2)",,,NOT SELECTED,f
+warehouse,coldroomtemperatures,5,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,NOT SELECTED,f
+warehouse,coldroomtemperatures,6,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,NOT SELECTED,f
+warehouse,coldroomtemperatures_archive,1,coldroomtemperatureid,bigint,,64,0,NO,,bigint,,,ARCHIVE,f
+warehouse,coldroomtemperatures_archive,2,coldroomsensornumber,integer,,32,0,NO,,integer,,,ARCHIVE,f
+warehouse,coldroomtemperatures_archive,3,recordedwhen,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+warehouse,coldroomtemperatures_archive,4,temperature,numeric,,10,2,NO,,"numeric(10,2)",,,ARCHIVE,f
+warehouse,coldroomtemperatures_archive,5,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+warehouse,coldroomtemperatures_archive,6,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+warehouse,colors,1,colorid,integer,,32,0,NO,,integer,PK,,SELECTED,t
+warehouse,colors,2,colorname,character varying,20,,,NO,,character varying(20),,,SELECTED,t
+warehouse,colors,3,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,SELECTED,f
+warehouse,colors,4,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,SELECTED,f
+warehouse,colors,5,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,SELECTED,f
+warehouse,colors_archive,1,colorid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+warehouse,colors_archive,2,colorname,character varying,20,,,NO,,character varying(20),,,ARCHIVE,f
+warehouse,colors_archive,3,lasteditedby,integer,,32,0,NO,,integer,,,ARCHIVE,f
+warehouse,colors_archive,4,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+warehouse,colors_archive,5,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+warehouse,packagetypes,1,packagetypeid,integer,,32,0,NO,,integer,PK,,SELECTED,t
+warehouse,packagetypes,2,packagetypename,character varying,50,,,NO,,character varying(50),,,SELECTED,t
+warehouse,packagetypes,3,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,SELECTED,f
+warehouse,packagetypes,4,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,SELECTED,f
+warehouse,packagetypes,5,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,SELECTED,f
+warehouse,packagetypes_archive,1,packagetypeid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+warehouse,packagetypes_archive,2,packagetypename,character varying,50,,,NO,,character varying(50),,,ARCHIVE,f
+warehouse,packagetypes_archive,3,lasteditedby,integer,,32,0,NO,,integer,,,ARCHIVE,f
+warehouse,packagetypes_archive,4,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+warehouse,packagetypes_archive,5,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+warehouse,stockgroups,1,stockgroupid,integer,,32,0,NO,,integer,PK,,SELECTED,t
+warehouse,stockgroups,2,stockgroupname,character varying,50,,,NO,,character varying(50),,,SELECTED,t
+warehouse,stockgroups,3,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,SELECTED,f
+warehouse,stockgroups,4,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,SELECTED,f
+warehouse,stockgroups,5,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,SELECTED,f
+warehouse,stockgroups_archive,1,stockgroupid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+warehouse,stockgroups_archive,2,stockgroupname,character varying,50,,,NO,,character varying(50),,,ARCHIVE,f
+warehouse,stockgroups_archive,3,lasteditedby,integer,,32,0,NO,,integer,,,ARCHIVE,f
+warehouse,stockgroups_archive,4,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+warehouse,stockgroups_archive,5,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+warehouse,stockitemholdings,1,stockitemid,integer,,32,0,NO,,integer,PK/FK,warehouse.stockitems.stockitemid,NOT SELECTED,f
+warehouse,stockitemholdings,2,quantityonhand,integer,,32,0,NO,,integer,,,NOT SELECTED,f
+warehouse,stockitemholdings,3,binlocation,character varying,20,,,NO,,character varying(20),,,NOT SELECTED,f
+warehouse,stockitemholdings,4,laststocktakequantity,integer,,32,0,NO,,integer,,,NOT SELECTED,f
+warehouse,stockitemholdings,5,lastcostprice,numeric,,18,2,NO,,"numeric(18,2)",,,NOT SELECTED,f
+warehouse,stockitemholdings,6,reorderlevel,integer,,32,0,NO,,integer,,,NOT SELECTED,f
+warehouse,stockitemholdings,7,targetstocklevel,integer,,32,0,NO,,integer,,,NOT SELECTED,f
+warehouse,stockitemholdings,8,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,NOT SELECTED,f
+warehouse,stockitemholdings,9,lasteditedwhen,timestamp without time zone,,,,NO,,timestamp without time zone,,,NOT SELECTED,f
+warehouse,stockitems,1,stockitemid,integer,,32,0,NO,,integer,PK,,SELECTED,t
+warehouse,stockitems,2,stockitemname,character varying,100,,,NO,,character varying(100),,,SELECTED,t
+warehouse,stockitems,3,supplierid,integer,,32,0,NO,,integer,FK,purchasing.suppliers.supplierid,SELECTED,f
+warehouse,stockitems,4,colorid,integer,,32,0,YES,,integer,FK,warehouse.colors.colorid,SELECTED,t
+warehouse,stockitems,5,unitpackageid,integer,,32,0,NO,,integer,FK,warehouse.packagetypes.packagetypeid,SELECTED,f
+warehouse,stockitems,6,outerpackageid,integer,,32,0,NO,,integer,FK,warehouse.packagetypes.packagetypeid,SELECTED,f
+warehouse,stockitems,7,brand,character varying,50,,,YES,,character varying(50),,,SELECTED,t
+warehouse,stockitems,8,size,character varying,20,,,YES,,character varying(20),,,SELECTED,t
+warehouse,stockitems,9,leadtimedays,integer,,32,0,NO,,integer,,,SELECTED,f
+warehouse,stockitems,10,quantityperouter,integer,,32,0,NO,,integer,,,SELECTED,f
+warehouse,stockitems,11,ischillerstock,boolean,,,,NO,,boolean,,,SELECTED,f
+warehouse,stockitems,12,barcode,character varying,50,,,YES,,character varying(50),,,SELECTED,f
+warehouse,stockitems,13,taxrate,numeric,,18,3,NO,,"numeric(18,3)",,,SELECTED,f
+warehouse,stockitems,14,unitprice,numeric,,18,2,NO,,"numeric(18,2)",,,SELECTED,f
+warehouse,stockitems,15,recommendedretailprice,numeric,,18,2,YES,,"numeric(18,2)",,,SELECTED,f
+warehouse,stockitems,16,typicalweightperunit,numeric,,18,3,NO,,"numeric(18,3)",,,SELECTED,f
+warehouse,stockitems,17,marketingcomments,text,,,,YES,,text,,,SELECTED,f
+warehouse,stockitems,18,internalcomments,text,,,,YES,,text,,,SELECTED,f
+warehouse,stockitems,19,photo,bytea,,,,YES,,bytea,,,SELECTED,f
+warehouse,stockitems,20,customfields,text,,,,YES,,text,,,SELECTED,f
+warehouse,stockitems,21,tags,text,,,,YES,,text,,,SELECTED,f
+warehouse,stockitems,22,searchdetails,text,,,,NO,,text,,,SELECTED,f
+warehouse,stockitems,23,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,SELECTED,f
+warehouse,stockitems,24,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,SELECTED,f
+warehouse,stockitems,25,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,SELECTED,f
+warehouse,stockitems_archive,1,stockitemid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+warehouse,stockitems_archive,2,stockitemname,character varying,100,,,NO,,character varying(100),,,ARCHIVE,f
+warehouse,stockitems_archive,3,supplierid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+warehouse,stockitems_archive,4,colorid,integer,,32,0,YES,,integer,,,ARCHIVE,f
+warehouse,stockitems_archive,5,unitpackageid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+warehouse,stockitems_archive,6,outerpackageid,integer,,32,0,NO,,integer,,,ARCHIVE,f
+warehouse,stockitems_archive,7,brand,character varying,50,,,YES,,character varying(50),,,ARCHIVE,f
+warehouse,stockitems_archive,8,size,character varying,20,,,YES,,character varying(20),,,ARCHIVE,f
+warehouse,stockitems_archive,9,leadtimedays,integer,,32,0,NO,,integer,,,ARCHIVE,f
+warehouse,stockitems_archive,10,quantityperouter,integer,,32,0,NO,,integer,,,ARCHIVE,f
+warehouse,stockitems_archive,11,ischillerstock,boolean,,,,NO,,boolean,,,ARCHIVE,f
+warehouse,stockitems_archive,12,barcode,character varying,50,,,YES,,character varying(50),,,ARCHIVE,f
+warehouse,stockitems_archive,13,taxrate,numeric,,18,3,NO,,"numeric(18,3)",,,ARCHIVE,f
+warehouse,stockitems_archive,14,unitprice,numeric,,18,2,NO,,"numeric(18,2)",,,ARCHIVE,f
+warehouse,stockitems_archive,15,recommendedretailprice,numeric,,18,2,YES,,"numeric(18,2)",,,ARCHIVE,f
+warehouse,stockitems_archive,16,typicalweightperunit,numeric,,18,3,NO,,"numeric(18,3)",,,ARCHIVE,f
+warehouse,stockitems_archive,17,marketingcomments,text,,,,YES,,text,,,ARCHIVE,f
+warehouse,stockitems_archive,18,internalcomments,text,,,,YES,,text,,,ARCHIVE,f
+warehouse,stockitems_archive,19,photo,bytea,,,,YES,,bytea,,,ARCHIVE,f
+warehouse,stockitems_archive,20,customfields,text,,,,YES,,text,,,ARCHIVE,f
+warehouse,stockitems_archive,21,tags,text,,,,YES,,text,,,ARCHIVE,f
+warehouse,stockitems_archive,22,searchdetails,text,,,,NO,,text,,,ARCHIVE,f
+warehouse,stockitems_archive,23,lasteditedby,integer,,32,0,NO,,integer,,,ARCHIVE,f
+warehouse,stockitems_archive,24,validfrom,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+warehouse,stockitems_archive,25,validto,timestamp without time zone,,,,NO,,timestamp without time zone,,,ARCHIVE,f
+warehouse,stockitemstockgroups,1,stockitemstockgroupid,integer,,32,0,NO,,integer,PK,,SELECTED,f
+warehouse,stockitemstockgroups,2,stockitemid,integer,,32,0,NO,,integer,FK,warehouse.stockitems.stockitemid,SELECTED,t
+warehouse,stockitemstockgroups,3,stockgroupid,integer,,32,0,NO,,integer,FK,warehouse.stockgroups.stockgroupid,SELECTED,t
+warehouse,stockitemstockgroups,4,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,SELECTED,f
+warehouse,stockitemstockgroups,5,lasteditedwhen,timestamp without time zone,,,,NO,,timestamp without time zone,,,SELECTED,f
+warehouse,stockitemtransactions,1,stockitemtransactionid,integer,,32,0,NO,,integer,PK,,NOT SELECTED,f
+warehouse,stockitemtransactions,2,stockitemid,integer,,32,0,NO,,integer,FK,warehouse.stockitems.stockitemid,NOT SELECTED,f
+warehouse,stockitemtransactions,3,transactiontypeid,integer,,32,0,NO,,integer,FK,application.transactiontypes.transactiontypeid,NOT SELECTED,f
+warehouse,stockitemtransactions,4,customerid,integer,,32,0,YES,,integer,FK,sales.customers.customerid,NOT SELECTED,f
+warehouse,stockitemtransactions,5,invoiceid,integer,,32,0,YES,,integer,FK,sales.invoices.invoiceid,NOT SELECTED,f
+warehouse,stockitemtransactions,6,supplierid,integer,,32,0,YES,,integer,FK,purchasing.suppliers.supplierid,NOT SELECTED,f
+warehouse,stockitemtransactions,7,purchaseorderid,integer,,32,0,YES,,integer,FK,purchasing.purchaseorders.purchaseorderid,NOT SELECTED,f
+warehouse,stockitemtransactions,8,transactionoccurredwhen,timestamp without time zone,,,,NO,,timestamp without time zone,,,NOT SELECTED,f
+warehouse,stockitemtransactions,9,quantity,numeric,,18,3,NO,,"numeric(18,3)",,,NOT SELECTED,f
+warehouse,stockitemtransactions,10,lasteditedby,integer,,32,0,NO,,integer,FK,application.people.personid,NOT SELECTED,f
+warehouse,stockitemtransactions,11,lasteditedwhen,timestamp without time zone,,,,NO,,timestamp without time zone,,,NOT SELECTED,f
+warehouse,vehicletemperatures,1,vehicletemperatureid,bigint,,64,0,NO,,bigint,PK,,NOT SELECTED,f
+warehouse,vehicletemperatures,2,vehicleregistration,character varying,20,,,NO,,character varying(20),,,NOT SELECTED,f
+warehouse,vehicletemperatures,3,chillersensornumber,integer,,32,0,NO,,integer,,,NOT SELECTED,f
+warehouse,vehicletemperatures,4,recordedwhen,timestamp without time zone,,,,NO,,timestamp without time zone,,,NOT SELECTED,f
+warehouse,vehicletemperatures,5,temperature,numeric,,10,2,NO,,"numeric(10,2)",,,NOT SELECTED,f
+warehouse,vehicletemperatures,6,fullsensordata,character varying,1000,,,YES,,character varying(1000),,,NOT SELECTED,f
+warehouse,vehicletemperatures,7,iscompressed,boolean,,,,NO,,boolean,,,NOT SELECTED,f
+warehouse,vehicletemperatures,8,compressedsensordata,bytea,,,,YES,,bytea,,,NOT SELECTED,f

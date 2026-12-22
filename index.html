@@ -181,6 +181,7 @@ bash 02_Domain_Analysis/02_run_data_dictionary.sh</code></pre>
       <li><h3>Load the data warehouse</h3>
         <p><strong>Full refresh.</strong> This step replaces the data in all eight warehouse tables. Back up any changes you want to keep. The script checks financial totals and allocation weights before committing.</p>
         <pre><code>bash 05_SQL/ETL/04_run_etl.sh</code></pre>
+        <p>Each successful refresh saves the ETL output in <a href="05_SQL/Results/Task_4_ETL_Results.txt" target="_blank" rel="noopener">Task 4 results <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a>. Add <code>--report-only</code> to replace that report with a current snapshot without reloading the warehouse.</p>
       </li>
       <li><h3>Check the sample and run the seven analytical queries</h3>
         <pre><code>bash 04_Logical_Design/Sample/03_run_logical_design.sh
@@ -191,7 +192,7 @@ bash 05_SQL/Queries/05_run_queries.sh</code></pre>
         <p>Open <a href="06_Dashboard/06_Dashboard.pbix" download>06_Dashboard.pbix</a> in Power BI Desktop. Connect to <code>enterprise_360</code> on your PostgreSQL server and select <strong>Refresh</strong>. Clear the filters and verify the $172.26M revenue total.</p>
       </li>
     </ol>
-    <div class="files"><a href="05_SQL/ETL/04_Extract_Source.sql" download>Extract SQL <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a><a href="05_SQL/ETL/04_Physical_Design_ETL.sql" download>Warehouse ETL <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a><a href="05_SQL/Queries/05_Analytical_Queries.sql" download>Analytical queries <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a><a href="02_Domain_Analysis/01_Source_Data_Analysis.sql" download>Source profiling SQL <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a></div>
+    <div class="files"><a href="05_SQL/ETL/04_Extract_Source.sql" download>Extract SQL <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a><a href="05_SQL/ETL/04_Physical_Design_ETL.sql" download>Warehouse ETL <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a><a href="05_SQL/ETL/04_ETL_Results.sql" download>ETL report SQL <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a><a href="05_SQL/Queries/05_Analytical_Queries.sql" download>Analytical queries <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a><a href="02_Domain_Analysis/01_Source_Data_Analysis.sql" download>Source profiling SQL <svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a></div>
   </section></div>
 </main>
 <footer class="wrap">

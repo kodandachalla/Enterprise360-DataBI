@@ -25,7 +25,12 @@ bash 02_Domain_Analysis/01_run_source.sh
 bash 02_Domain_Analysis/02_run_data_dictionary.sh
 
 # 3. Refresh all eight dw tables in enterprise_360. This replaces warehouse data.
+# The script saves the ETL output to 05_SQL/Results/Task_4_ETL_Results.txt.
 bash 05_SQL/ETL/04_run_etl.sh
+
+# To replace the report with a current snapshot without reloading the tables,
+# run this command instead of the full refresh.
+# bash 05_SQL/ETL/04_run_etl.sh --report-only
 
 # 4. Inspect the sample invoices and run the seven analytical queries.
 bash 04_Logical_Design/Sample/03_run_logical_design.sh

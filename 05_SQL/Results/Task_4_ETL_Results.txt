@@ -1,0 +1,75 @@
+Task 4 - Source extraction
+BEGIN
+COPY 10
+COPY 227
+COPY 663
+COPY 14
+COPY 10
+COPY 442
+COPY 228265
+COPY 1
+COMMIT
+Task 4 - Warehouse refresh and validation
+BEGIN
+CREATE SCHEMA
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+TRUNCATE TABLE
+COPY 227
+COPY 663
+COPY 10
+COPY 14
+COPY 10
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+COPY 228265
+COPY 442
+COPY 1
+INSERT 0 1247
+INSERT 0 442
+INSERT 0 228265
+DO
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+
+Warehouse row counts
+         table_name         | records
+----------------------------+---------
+ dim_date                   |    1247
+ dim_product                |     227
+ dim_customer               |     663
+ dim_salesperson            |      10
+ dim_package_type           |      14
+ dim_stock_group            |      10
+ bridge_product_stock_group |     442
+ fact_sales                 |  228265
+(8 rows)
+
+Sales totals
+ invoices | quantity | net_revenue  |     tax     | gross_profit
+----------+----------+--------------+-------------+--------------
+    70510 |  8950628 | 172261341.20 | 25782098.25 |  85729180.90
+(1 row)
+
+Stock group allocation check (expected differences are zero)
+ products_with_invalid_weights | revenue_difference | profit_difference
+-------------------------------+--------------------+-------------------
+                             0 |               0.00 |              0.00
+(1 row)
+
+COMMIT
+PASS: invoice counts, quantity, financial totals and stock group allocations match.

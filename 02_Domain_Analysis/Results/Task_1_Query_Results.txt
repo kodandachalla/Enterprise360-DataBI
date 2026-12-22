@@ -1,0 +1,61 @@
+Q1 - How many base tables and views are in each source schema?
+ table_schema | base_tables | views
+--------------+-------------+-------
+ application  |          15 |     0
+ purchasing   |           7 |     0
+ sales        |          12 |     0
+ warehouse    |          14 |     0
+ website      |           0 |     3
+(5 rows)
+
+Q2 - What date range and how many months of sales does each year cover?
+ sales_year | first_invoice | last_invoice | months_with_sales
+------------+---------------+--------------+-------------------
+       2013 | 2013-01-01    | 2013-12-31   |                12
+       2014 | 2014-01-01    | 2014-12-31   |                12
+       2015 | 2015-01-01    | 2015-12-31   |                12
+       2016 | 2016-01-01    | 2016-05-31   |                 5
+(4 rows)
+
+Q3 - How many invoices and distinct invoice lines are there?
+ invoice_headers | invoices_with_lines | invoice_lines | distinct_line_ids
+-----------------+---------------------+---------------+-------------------
+           70510 |               70510 |        228265 |            228265
+(1 row)
+
+Q4 - How many customers, categories, products, salespersons and package types appear in sales?
+ purchasing_customers | customer_categories | products_sold | salespeople | package_types
+----------------------+---------------------+---------------+-------------+---------------
+                  663 |                   5 |           227 |          10 |             4
+(1 row)
+
+Q5 - Are financial inputs complete, and how many lines have a loss?
+ incomplete_lines | invalid_inputs | loss_lines | max_price_difference | customers_without_optional_group
+------------------+----------------+------------+----------------------+----------------------------------
+                0 |              0 |       4626 |                 0.00 |                              261
+(1 row)
+
+Q6 - Are invoice line IDs unique and required references present?
+ duplicate_line_ids | missing_invoice | missing_customer | missing_billing_customer | missing_salesperson | missing_product | missing_package
+--------------------+-----------------+------------------+--------------------------+---------------------+-----------------+-----------------
+                  0 |               0 |                0 |                        0 |                   0 |               0 |               0
+(1 row)
+
+Q7 - How many products belong to zero, one or multiple stock groups?
+ unclassified | one_group | multiple_groups | distinct_memberships
+--------------+-----------+-----------------+----------------------
+            0 |        94 |             133 |                  442
+(1 row)
+
+Q8 - How often do the purchasing and billing customers differ?
+ purchasers | billing_customers | same_customer_invoices | different_customer_invoices
+------------+-------------------+------------------------+-----------------------------
+        663 |               263 |                  26265 |                       44245
+(1 row)
+
+Q9 - What are the source totals for warehouse reconciliation?
+ quantity | net_revenue  |     tax     | gross_profit | margin_pct
+----------+--------------+-------------+--------------+------------
+  8950628 | 172261341.20 | 25782098.25 |  85729180.90 |      49.77
+(1 row)
+
